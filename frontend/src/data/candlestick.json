@@ -1,0 +1,2066 @@
+{
+    "Marubozu": {
+        "imagePath": "/assets/images/Marubozu.png",
+        "description": "A Marubozu is a single candlestick pattern with a long real body and essentially no upper or lower shadows. It indicates extreme directional conviction, either bullish or bearish, reflecting that one side was in complete control from open to close.",
+        "sentiment": "Neutral",
+        "quizBank": [
+            {
+                "question": "What does the word 'Marubozu' mean in Japanese?",
+                "options": [
+                    "Bald",
+                    "Strong",
+                    "Trend",
+                    "Reversal"
+                ],
+                "correctAnswer": "Bald",
+                "explanation": "Marubozu means 'Bald' in Japanese, referencing the candle's lack of upper and lower shadows."
+            },
+            {
+                "question": "What characterizes a text-book Marubozu candlestick?",
+                "options": [
+                    "No upper and lower shadow",
+                    "A very small real body",
+                    "Extremely long shadows",
+                    "Always colored red"
+                ],
+                "correctAnswer": "No upper and lower shadow",
+                "explanation": "A pure Marubozu consists of just a real body with no shadows, meaning the open and close are the extreme high and low."
+            },
+            {
+                "question": "What does a Bullish Marubozu indicate?",
+                "options": [
+                    "High buying interest",
+                    "High selling pressure",
+                    "Market indecision",
+                    "A bearish reversal"
+                ],
+                "correctAnswer": "High buying interest",
+                "explanation": "It shows buyers were willing to purchase at every price point, closing the stock near its high."
+            },
+            {
+                "question": "What does a Bearish Marubozu indicate?",
+                "options": [
+                    "Extreme selling pressure",
+                    "Extreme buying interest",
+                    "Market indecision",
+                    "A bullish continuation"
+                ],
+                "correctAnswer": "Extreme selling pressure",
+                "explanation": "It indicates sellers were active at every price point, forcing the stock to close near its low."
+            },
+            {
+                "question": "Which general candlestick rule does the Marubozu violate?",
+                "options": [
+                    "Look for a prior trend",
+                    "Buy strength and sell weakness",
+                    "Be flexible with patterns",
+                    "Never use moving averages"
+                ],
+                "correctAnswer": "Look for a prior trend",
+                "explanation": "A Marubozu can appear anywhere in the chart irrespective of the prior trend, and its trading implication remains the same."
+            },
+            {
+                "question": "Where should a trader place the stoploss for a long trade based on a Bullish Marubozu?",
+                "options": [
+                    "The low of the Marubozu",
+                    "The high of the Marubozu",
+                    "The open of the previous day",
+                    "A fixed 5% below entry"
+                ],
+                "correctAnswer": "The low of the Marubozu",
+                "explanation": "The low of the bullish Marubozu acts as the inbuilt risk management stoploss."
+            },
+            {
+                "question": "Where is the stoploss placed for a short trade on a Bearish Marubozu?",
+                "options": [
+                    "The high of the Marubozu",
+                    "The low of the Marubozu",
+                    "The close of the Marubozu",
+                    "A moving average line"
+                ],
+                "correctAnswer": "The high of the Marubozu",
+                "explanation": "If the market breaches the high point of the bearish Marubozu, the bearish thesis is invalidated."
+            },
+            {
+                "question": "When would an aggressive risk-taker enter a Bullish Marubozu trade?",
+                "options": [
+                    "Around 3:20 PM on the same day",
+                    "The next day at open",
+                    "The next day at close",
+                    "Only after a moving average crossover"
+                ],
+                "correctAnswer": "Around 3:20 PM on the same day",
+                "explanation": "A risk-taker buys on the same day after validating that the candle is forming a Marubozu near the market close."
+            },
+            {
+                "question": "When does a risk-averse trader enter a Bullish Marubozu trade?",
+                "options": [
+                    "The next day, if it is a blue candle day",
+                    "The same day at 3:20 PM",
+                    "The next day, if it is a red candle day",
+                    "After one week of consolidation"
+                ],
+                "correctAnswer": "The next day, if it is a blue candle day",
+                "explanation": "The risk-averse trader waits for the next day to confirm continued bullish strength before buying."
+            },
+            {
+                "question": "What does a very short candle body depict?",
+                "options": [
+                    "Subdued trading activity",
+                    "Intense buying or selling",
+                    "A strong breakout",
+                    "A guaranteed reversal"
+                ],
+                "correctAnswer": "Subdued trading activity",
+                "explanation": "A short-bodied candle indicates less trading activity and less price movement."
+            },
+            {
+                "question": "What is the mathematical definition of a Bullish Marubozu?",
+                "options": [
+                    "Open = Low, and High = Close",
+                    "Open = High, and Low = Close",
+                    "Open = Close",
+                    "High = Low"
+                ],
+                "correctAnswer": "Open = Low, and High = Close",
+                "explanation": "Because there are no shadows, the opening price is the lowest point and the closing price is the highest point."
+            },
+            {
+                "question": "What is the mathematical definition of a Bearish Marubozu?",
+                "options": [
+                    "Open = High, and Close = Low",
+                    "Open = Low, and High = Close",
+                    "Open = Close",
+                    "High = Low"
+                ],
+                "correctAnswer": "Open = High, and Close = Low",
+                "explanation": "The opening price is the highest point and the closing price is the lowest point, indicating a complete sell-off."
+            },
+            {
+                "question": "Why should a trader avoid initiating trades on abnormally long candles (e.g., above 10% range)?",
+                "options": [
+                    "The stoploss would be too deep",
+                    "It guarantees a loss",
+                    "The trend is already over",
+                    "Volume is usually zero"
+                ],
+                "correctAnswer": "The stoploss would be too deep",
+                "explanation": "An extremely long candle places the stoploss too far from the entry price, making the penalty painful if the trade goes wrong."
+            },
+            {
+                "question": "Are minor shadows acceptable on a Marubozu?",
+                "options": [
+                    "Yes, following the 'Be flexible' rule",
+                    "No, it must be perfectly bald",
+                    "Yes, but only on the bottom",
+                    "Yes, but only on the top"
+                ],
+                "correctAnswer": "Yes, following the 'Be flexible' rule",
+                "explanation": "Real market conditions often create minor variations, so slight shadows are acceptable within reasonable limits."
+            },
+            {
+                "question": "What should a trader do once a Marubozu trade is initiated?",
+                "options": [
+                    "Hold until the target is hit or stoploss is breached",
+                    "Exit immediately if the price drops slightly",
+                    "Always hold it for exactly 3 days",
+                    "Double the position on the next day"
+                ],
+                "correctAnswer": "Hold until the target is hit or stoploss is breached",
+                "explanation": "Staying on course with the plan is crucial, allowing the built-in risk mechanism to work properly."
+            }
+        ]
+    },
+    "Spinning Top": {
+        "imagePath": "/assets/images/Spinning_Top.png",
+        "description": "A Spinning Top is a single candlestick pattern with a small real body and nearly equal upper and lower shadows. It represents a tug-of-war between buyers and sellers that ends in a stalemate, signaling market indecision.",
+        "sentiment": "Neutral",
+        "quizBank": [
+            {
+                "question": "What is the primary message of a Spinning Top candlestick?",
+                "options": [
+                    "Indecision in the market",
+                    "A strong bullish trend",
+                    "A strong bearish trend",
+                    "A guaranteed reversal"
+                ],
+                "correctAnswer": "Indecision in the market",
+                "explanation": "The pattern shows that neither bulls nor bears could gain a decisive advantage during the trading session."
+            },
+            {
+                "question": "What are the structural features of a Spinning Top?",
+                "options": [
+                    "Small real body with equal upper and lower shadows",
+                    "Long real body with no shadows",
+                    "Small real body with a long lower shadow only",
+                    "No real body at all"
+                ],
+                "correctAnswer": "Small real body with equal upper and lower shadows",
+                "explanation": "It features a small central body indicating open and close were near, with prominent shadows on both ends."
+            },
+            {
+                "question": "Does the color of a Spinning Top's real body matter?",
+                "options": [
+                    "No, the color does not really matter",
+                    "Yes, it must be blue to be traded",
+                    "Yes, it must be red to be traded",
+                    "Yes, color predicts the next trend"
+                ],
+                "correctAnswer": "No, the color does not really matter",
+                "explanation": "Because the open and close prices are so close to each other, the resulting color is insignificant compared to the overall indecision."
+            },
+            {
+                "question": "What does the upper shadow of a Spinning Top signify?",
+                "options": [
+                    "Bulls attempted to take the market higher but failed",
+                    "Bears successfully pushed the market lower",
+                    "The market opened with a gap up",
+                    "There was zero volatility"
+                ],
+                "correctAnswer": "Bulls attempted to take the market higher but failed",
+                "explanation": "The upper shadow marks the high point reached before selling pressure forced the price back down toward the open."
+            },
+            {
+                "question": "What does the lower shadow of a Spinning Top signify?",
+                "options": [
+                    "Bears attempted to take the market lower but failed",
+                    "Bulls successfully pushed the market higher",
+                    "The market closed at its absolute low",
+                    "Trading activity was subdued all day"
+                ],
+                "correctAnswer": "Bears attempted to take the market lower but failed",
+                "explanation": "The lower shadow shows the price dipped during the day but buying interest pushed it back up."
+            },
+            {
+                "question": "What should a trader's stance be when a Spinning Top appears in an uptrend?",
+                "options": [
+                    "Cautious, expecting either continuation or reversal",
+                    "Aggressively buy more shares",
+                    "Immediately short the entire market",
+                    "Ignore it entirely"
+                ],
+                "correctAnswer": "Cautious, expecting either continuation or reversal",
+                "explanation": "The bulls might just be pausing, or the bears might be preparing to reverse the trend, making caution necessary."
+            },
+            {
+                "question": "If you hold long positions and a Spinning Top appears in an uptrend, what is a prudent action?",
+                "options": [
+                    "Trail your stoploss or book partial profits",
+                    "Double your position size",
+                    "Do nothing and hold forever",
+                    "Convert to a short position instantly"
+                ],
+                "correctAnswer": "Trail your stoploss or book partial profits",
+                "explanation": "Since the trend may reverse, protecting existing profits by trailing the stoploss or selling half the position is wise."
+            },
+            {
+                "question": "If you want to buy a stock and a Spinning Top appears in an uptrend, what should you do?",
+                "options": [
+                    "Buy only half the intended quantity and wait",
+                    "Buy the full quantity immediately",
+                    "Short the stock instead",
+                    "Wait for exactly one week"
+                ],
+                "correctAnswer": "Buy only half the intended quantity and wait",
+                "explanation": "Entering with only 50% lets you participate if the rally continues, while protecting capital if a reversal occurs."
+            },
+            {
+                "question": "What does a Spinning Top at the bottom of a downtrend suggest?",
+                "options": [
+                    "Bears are taking a pause or bulls are entering",
+                    "The downtrend is accelerating",
+                    "It is an immediate buy signal",
+                    "The stock will be delisted"
+                ],
+                "correctAnswer": "Bears are taking a pause or bulls are entering",
+                "explanation": "The indecision shows the bears have lost absolute control and the bulls are putting up a fight."
+            },
+            {
+                "question": "What is the small real body of a Spinning Top indicative of?",
+                "options": [
+                    "The open and close prices are quite close",
+                    "The high and low prices are quite close",
+                    "The volume was extremely high",
+                    "The market was closed early"
+                ],
+                "correctAnswer": "The open and close prices are quite close",
+                "explanation": "A small real body physically represents a very narrow gap between the opening and closing prices."
+            },
+            {
+                "question": "Why is the Spinning Top not used to generate specific entry or exit points?",
+                "options": [
+                    "It primarily provides situational context of indecision",
+                    "It is only a lagging indicator",
+                    "It lacks a real body",
+                    "It always generates false signals"
+                ],
+                "correctAnswer": "It primarily provides situational context of indecision",
+                "explanation": "Unlike patterns that signal explicit buy/sell action, it simply warns the trader that control is currently balanced."
+            },
+            {
+                "question": "What pattern is the Doji most closely related to in its implications?",
+                "options": [
+                    "Spinning Top",
+                    "Marubozu",
+                    "Shooting Star",
+                    "Engulfing Pattern"
+                ],
+                "correctAnswer": "Spinning Top",
+                "explanation": "Both the Doji and the Spinning Top convey market indecision and uncertainty."
+            },
+            {
+                "question": "What action should you take if a cluster of Spinning Tops appears?",
+                "options": [
+                    "Minimize position size and be cautious",
+                    "Execute a massive buy order",
+                    "Execute a massive sell order",
+                    "Wait for the market to close"
+                ],
+                "correctAnswer": "Minimize position size and be cautious",
+                "explanation": "A cluster indicates prolonged confusion; minimizing exposure reduces risk until a clear direction emerges."
+            },
+            {
+                "question": "If the bulls were truly successful during a session, what candle would form instead of a Spinning Top?",
+                "options": [
+                    "A long blue candle",
+                    "A long red candle",
+                    "A Doji",
+                    "A gap down candle"
+                ],
+                "correctAnswer": "A long blue candle",
+                "explanation": "True bullish success results in the price closing significantly higher than the open, forming a long blue body."
+            },
+            {
+                "question": "If a trader buys 50% on a Spinning Top and the stock falls, what is the benefit?",
+                "options": [
+                    "The loss is only on half the quantity",
+                    "The trader makes a profit anyway",
+                    "The broker forgives the loss",
+                    "The pattern becomes an engulfing pattern"
+                ],
+                "correctAnswer": "The loss is only on half the quantity",
+                "explanation": "Scaling in with a half-size position naturally limits risk if the market moves against the trade."
+            }
+        ]
+    },
+    "Doji": {
+        "imagePath": "/assets/images/Doji.png",
+        "description": "A Doji is a single candlestick pattern where the opening and closing prices are almost identical, resulting in a virtually non-existent real body. Like the spinning top, it highlights extreme market indecision and a balance of power between bulls and bears.",
+        "sentiment": "Neutral",
+        "quizBank": [
+            {
+                "question": "What is the defining characteristic of a classic Doji?",
+                "options": [
+                    "The open and close prices are exactly equal",
+                    "It has a very long real body",
+                    "It has no upper shadow",
+                    "It only appears in blue"
+                ],
+                "correctAnswer": "The open and close prices are exactly equal",
+                "explanation": "A pure Doji has a virtually non-existent real body because the open and close prices are identical."
+            },
+            {
+                "question": "What does a Doji indicate about the market sentiment?",
+                "options": [
+                    "Extreme indecision",
+                    "Aggressive buying",
+                    "Aggressive selling",
+                    "A guaranteed gap opening next day"
+                ],
+                "correctAnswer": "Extreme indecision",
+                "explanation": "The equality of the open and close shows a perfect tug-of-war stalemate between buyers and sellers."
+            },
+            {
+                "question": "In real-world trading, is a wafer-thin real body acceptable for a Doji?",
+                "options": [
+                    "Yes, owing to the rule of flexibility",
+                    "No, it must be perfectly flat",
+                    "Only if it is a red candle",
+                    "Only if the shadows are short"
+                ],
+                "correctAnswer": "Yes, owing to the rule of flexibility",
+                "explanation": "Following the 'quantify and verify' flexibility rule, a very thin real body is functionally treated as a Doji."
+            },
+            {
+                "question": "Does the color of a wafer-thin Doji body matter?",
+                "options": [
+                    "No, the color does not matter",
+                    "Yes, red means sell immediately",
+                    "Yes, blue means buy immediately",
+                    "Color dictates the stoploss"
+                ],
+                "correctAnswer": "No, the color does not matter",
+                "explanation": "Because the open and close are so close, the color of the minimal body provides no meaningful information."
+            },
+            {
+                "question": "How long can the upper and lower wicks (shadows) of a Doji be?",
+                "options": [
+                    "They can be of any length",
+                    "They must be zero",
+                    "They must equal the body length",
+                    "They must be exactly equal to each other"
+                ],
+                "correctAnswer": "They can be of any length",
+                "explanation": "A Doji is defined by its lack of a real body; the shadows can vary wildly depending on intraday volatility."
+            },
+            {
+                "question": "What implications do Dojis share with another candlestick pattern?",
+                "options": [
+                    "Spinning Tops",
+                    "Marubozu",
+                    "Engulfing Patterns",
+                    "Piercing Patterns"
+                ],
+                "correctAnswer": "Spinning Tops",
+                "explanation": "Both Dojis and Spinning Tops signal indecision and tell the trader to be cautious."
+            },
+            {
+                "question": "What does a Doji appearing after a healthy uptrend suggest?",
+                "options": [
+                    "The market may reverse and correct",
+                    "The uptrend is gaining strength",
+                    "It is a signal to aggressively buy",
+                    "The market will definitely crash to zero"
+                ],
+                "correctAnswer": "The market may reverse and correct",
+                "explanation": "It indicates the bulls are tiring and losing control, making a downward correction possible."
+            },
+            {
+                "question": "What does a Doji appearing in a downtrend suggest?",
+                "options": [
+                    "Indecision before the next big move",
+                    "A confirmed continuation of the downtrend",
+                    "An immediate gap down tomorrow",
+                    "That the stock is illiquid"
+                ],
+                "correctAnswer": "Indecision before the next big move",
+                "explanation": "It shows bears are losing their absolute grip, creating uncertainty about the next directional move."
+            },
+            {
+                "question": "What is the general advice when trading around a cluster of Dojis?",
+                "options": [
+                    "Build a cautious stance and minimize position size",
+                    "Maximize leverage to catch the breakout",
+                    "Only place market orders at the open",
+                    "Ignore all other indicators"
+                ],
+                "correctAnswer": "Build a cautious stance and minimize position size",
+                "explanation": "A cluster means prolonged indecision where the market could swing either way, warranting strict risk management."
+            },
+            {
+                "question": "Can a Doji be part of a multiple candlestick pattern?",
+                "options": [
+                    "Yes, like in the Morning Star pattern",
+                    "No, it is strictly a standalone pattern",
+                    "Yes, but only in Engulfing patterns",
+                    "No, Dojis invalidate all patterns"
+                ],
+                "correctAnswer": "Yes, like in the Morning Star pattern",
+                "explanation": "A Doji frequently acts as the middle 'star' candle in Morning Star and Evening Star reversal patterns."
+            },
+            {
+                "question": "If a Doji follows a recognizable pattern like a Bullish Engulfing, what is the effect?",
+                "options": [
+                    "It tends to catalyze the pattern's evolution",
+                    "It completely cancels the previous pattern",
+                    "It reverses the trend immediately",
+                    "It hides the volume data"
+                ],
+                "correctAnswer": "It tends to catalyze the pattern's evolution",
+                "explanation": "Panic mixed with Doji-induced uncertainty often accelerates the intended reversal of the preceding pattern."
+            },
+            {
+                "question": "What causes the Doji to form?",
+                "options": [
+                    "Equal buying and selling pressure at the close",
+                    "A complete lack of trading volume",
+                    "A circuit breaker halting trades",
+                    "Only institutional investors trading"
+                ],
+                "correctAnswer": "Equal buying and selling pressure at the close",
+                "explanation": "The closing price returning to the opening price indicates the net movement between buyers and sellers was zero."
+            },
+            {
+                "question": "How does a Doji differ from a Marubozu?",
+                "options": [
+                    "Doji has no body; Marubozu is all body",
+                    "Doji is always blue; Marubozu is red",
+                    "Doji indicates conviction; Marubozu indicates indecision",
+                    "There is no difference"
+                ],
+                "correctAnswer": "Doji has no body; Marubozu is all body",
+                "explanation": "A Marubozu shows total conviction with a large body and no shadows, while a Doji shows zero conviction with no body."
+            },
+            {
+                "question": "When a Doji forms, which price points must be analyzed?",
+                "options": [
+                    "The Open and Close",
+                    "Only the High",
+                    "Only the Low",
+                    "The moving average crossover"
+                ],
+                "correctAnswer": "The Open and Close",
+                "explanation": "The pattern is purely defined by the Open and Close being essentially at the exact same level."
+            },
+            {
+                "question": "Should you place a trade based solely on a standalone Doji?",
+                "options": [
+                    "No, it usually requires context or confirmation",
+                    "Yes, it is a 100% accurate reversal signal",
+                    "Yes, but only short trades",
+                    "Yes, but only long trades"
+                ],
+                "correctAnswer": "No, it usually requires context or confirmation",
+                "explanation": "Because it simply means indecision, a Doji needs to be analyzed with prior trends, support/resistance, or following candles."
+            }
+        ]
+    },
+    "Paper Umbrella": {
+        "imagePath": "/assets/images/Paper_Umbrella.png",
+        "description": "The Paper Umbrella is a single candlestick pattern with a long lower shadow and a small real body at the upper end. Depending on its position in the trend, it acts as a bullish reversal (Hammer) or a bearish reversal (Hanging Man).",
+        "sentiment": "Neutral",
+        "quizBank": [
+            {
+                "question": "What are the key characteristics of a Paper Umbrella?",
+                "options": [
+                    "A long lower shadow and a small upper body",
+                    "A long upper shadow and a small lower body",
+                    "No shadows and a large body",
+                    "Equal upper and lower shadows"
+                ],
+                "correctAnswer": "A long lower shadow and a small upper body",
+                "explanation": "It physically resembles an umbrella with a small top real body and a long lower 'handle' or shadow."
+            },
+            {
+                "question": "What is the required 'shadow to real body ratio' for a Paper Umbrella?",
+                "options": [
+                    "Lower shadow is at least twice the length of the real body",
+                    "Body is at least twice the length of the shadow",
+                    "They must be exactly equal",
+                    "The upper shadow must be twice the lower shadow"
+                ],
+                "correctAnswer": "Lower shadow is at least twice the length of the real body",
+                "explanation": "To qualify, the wick pushing down must be remarkably long compared to the small real body."
+            },
+            {
+                "question": "If a Paper Umbrella appears at the bottom of a downtrend, what is it called?",
+                "options": [
+                    "A Hammer",
+                    "A Hanging Man",
+                    "A Shooting Star",
+                    "A Marubozu"
+                ],
+                "correctAnswer": "A Hammer",
+                "explanation": "A Hammer is a bullish reversal pattern that 'hammers out a bottom' in a downtrend."
+            },
+            {
+                "question": "If a Paper Umbrella appears at the top of an uptrend, what is it called?",
+                "options": [
+                    "A Hanging Man",
+                    "A Hammer",
+                    "A Morning Star",
+                    "A Doji"
+                ],
+                "correctAnswer": "A Hanging Man",
+                "explanation": "A Hanging Man is a bearish reversal pattern indicating potential selling pressure at the peak."
+            },
+            {
+                "question": "What is the prior trend required for a Hammer formation?",
+                "options": [
+                    "Downtrend",
+                    "Uptrend",
+                    "Sideways trend",
+                    "No prior trend is needed"
+                ],
+                "correctAnswer": "Downtrend",
+                "explanation": "A Hammer reverses a downtrend by showing that bulls have stepped in to arrest the falling prices."
+            },
+            {
+                "question": "What does the long lower shadow of a Hammer indicate?",
+                "options": [
+                    "Bulls emerged at the lows to push the price higher",
+                    "Bears successfully kept the price low",
+                    "There was no trading volume",
+                    "The stock opened with a gap up"
+                ],
+                "correctAnswer": "Bulls emerged at the lows to push the price higher",
+                "explanation": "The long wick shows that despite intraday selling, strong buying interest drove the price back up near the open."
+            },
+            {
+                "question": "Does the color of the real body matter in a Hammer pattern?",
+                "options": [
+                    "No, but a blue/green body is slightly more comforting",
+                    "Yes, it must strictly be red",
+                    "Yes, it must strictly be blue",
+                    "Color dictates the stoploss"
+                ],
+                "correctAnswer": "No, but a blue/green body is slightly more comforting",
+                "explanation": "A blue body means it closed higher than the open, reinforcing the bullish momentum, but a red body is also acceptable."
+            },
+            {
+                "question": "Where is the stoploss placed for a long trade based on a Hammer?",
+                "options": [
+                    "At the low of the Hammer",
+                    "At the high of the Hammer",
+                    "At the open of the Hammer",
+                    "At the previous day's close"
+                ],
+                "correctAnswer": "At the low of the Hammer",
+                "explanation": "The extreme low of the Hammer's long shadow is the logical support point for risk management."
+            },
+            {
+                "question": "What is the thought process behind a Hanging Man pattern?",
+                "options": [
+                    "Bears managed to enter the market during an uptrend",
+                    "Bulls are accelerating the uptrend",
+                    "The market is consolidating perfectly flat",
+                    "Sellers have completely surrendered"
+                ],
+                "correctAnswer": "Bears managed to enter the market during an uptrend",
+                "explanation": "The long lower shadow shows that bears successfully pushed prices down significantly intraday, signaling weakness."
+            },
+            {
+                "question": "What type of trade does a Hanging Man make a case for?",
+                "options": [
+                    "Shorting the stock",
+                    "Buying the stock heavily",
+                    "Holding long positions forever",
+                    "Buying call options"
+                ],
+                "correctAnswer": "Shorting the stock",
+                "explanation": "As a top reversal pattern, the entry of selling pressure suggests the uptrend is breaking, making a short trade viable."
+            },
+            {
+                "question": "Where is the stoploss placed for a short trade based on a Hanging Man?",
+                "options": [
+                    "The high of the Hanging Man candle",
+                    "The low of the Hanging Man candle",
+                    "The close of the previous candle",
+                    "The open of the Hanging Man candle"
+                ],
+                "correctAnswer": "The high of the Hanging Man candle",
+                "explanation": "If the price breaks above the high of the Hanging Man, the bearish reversal thesis is proven wrong."
+            },
+            {
+                "question": "When does a risk-averse trader initiate a trade on a Hammer?",
+                "options": [
+                    "The day after the Hammer, confirming it is a blue candle",
+                    "On the same day at 3:20 PM",
+                    "Immediately at the open of the Hammer",
+                    "A week later"
+                ],
+                "correctAnswer": "The day after the Hammer, confirming it is a blue candle",
+                "explanation": "A risk-averse trader waits for next-day strength to confirm the 'Buy strength' rule."
+            },
+            {
+                "question": "Why might a trader prefer a Hammer over a Hanging Man?",
+                "options": [
+                    "A Hanging Man closes near the high, questioning bear supremacy",
+                    "A Hammer has a larger real body",
+                    "A Hanging Man has no shadows",
+                    "Hammers are always gap ups"
+                ],
+                "correctAnswer": "A Hanging Man closes near the high, questioning bear supremacy",
+                "explanation": "Some traders distrust the Hanging Man because the price still managed to recover from its lows to close near the high."
+            },
+            {
+                "question": "What happens if a perfect Hammer appears but the prior trend was flat/sideways?",
+                "options": [
+                    "It is not a defined Hammer pattern",
+                    "It is still a strong buy signal",
+                    "It becomes a Hanging Man",
+                    "It signals a massive gap down"
+                ],
+                "correctAnswer": "It is not a defined Hammer pattern",
+                "explanation": "A reversal pattern must have a clear prior trend to reverse; without a downtrend, a Hammer is invalid."
+            },
+            {
+                "question": "If a Paper Umbrella's open is 100, close is 102, and low is 94, is it a valid pattern?",
+                "options": [
+                    "Yes, the shadow (6) is more than twice the body (2)",
+                    "No, the body is too large",
+                    "No, the shadow is too short",
+                    "Yes, because it is a red candle"
+                ],
+                "correctAnswer": "Yes, the shadow (6) is more than twice the body (2)",
+                "explanation": "The real body length is 2 (102-100) and the lower shadow is 6 (100-94), fulfilling the >2x ratio requirement."
+            }
+        ]
+    },
+    "Shooting Star": {
+        "imagePath": "/assets/images/Shooting_Star.png",
+        "description": "The Shooting Star is a bearish single candlestick pattern that looks like an inverted paper umbrella. It appears at the top of an uptrend and warns that bulls attempted to push prices higher but were overwhelmed by bears.",
+        "sentiment": "Bearish",
+        "quizBank": [
+            {
+                "question": "What is the visual appearance of a Shooting Star?",
+                "options": [
+                    "An inverted paper umbrella",
+                    "A standard paper umbrella",
+                    "A Marubozu",
+                    "A Doji with no shadows"
+                ],
+                "correctAnswer": "An inverted paper umbrella",
+                "explanation": "It features a small real body at the bottom and a very long upper shadow."
+            },
+            {
+                "question": "What is the required shadow characteristic for a Shooting Star?",
+                "options": [
+                    "Long upper shadow at least twice the real body length",
+                    "Long lower shadow",
+                    "Equal upper and lower shadows",
+                    "No shadows whatsoever"
+                ],
+                "correctAnswer": "Long upper shadow at least twice the real body length",
+                "explanation": "The long upper wick proves that prices went much higher before sellers pushed them back down."
+            },
+            {
+                "question": "What prior trend is required for a Shooting Star?",
+                "options": [
+                    "A bullish uptrend",
+                    "A bearish downtrend",
+                    "A sideways market",
+                    "No prior trend is required"
+                ],
+                "correctAnswer": "A bullish uptrend",
+                "explanation": "As a top reversal pattern, it must be preceded by an established uptrend to be valid."
+            },
+            {
+                "question": "What does the long upper shadow in a Shooting Star imply?",
+                "options": [
+                    "Bears heavily sold the stock at the high points",
+                    "Bulls easily sustained the high prices",
+                    "There was zero market volatility",
+                    "The market hit a circuit limit"
+                ],
+                "correctAnswer": "Bears heavily sold the stock at the high points",
+                "explanation": "Bulls pushed the price to a new high, but aggressive selling pressure from bears rejected that advance."
+            },
+            {
+                "question": "Does the color of the real body matter for a Shooting Star?",
+                "options": [
+                    "No, but a red body makes it slightly more reliable",
+                    "Yes, it must be blue",
+                    "Yes, it must be green",
+                    "Color dictates the target price"
+                ],
+                "correctAnswer": "No, but a red body makes it slightly more reliable",
+                "explanation": "A red body means the bears pushed the close below the open, adding weight to the bearish sentiment."
+            },
+            {
+                "question": "What is the expected market behavior after a Shooting Star?",
+                "options": [
+                    "Sellers will continue to push prices lower",
+                    "Buyers will immediately resume the uptrend",
+                    "The stock will flatline for a month",
+                    "The moving averages will cross instantly"
+                ],
+                "correctAnswer": "Sellers will continue to push prices lower",
+                "explanation": "The bearish rejection of higher prices suggests sentiment has shifted to the downside."
+            },
+            {
+                "question": "Where is the stoploss placed for a short trade on a Shooting Star?",
+                "options": [
+                    "The high of the pattern",
+                    "The low of the pattern",
+                    "The close of the real body",
+                    "A fixed 10% above entry"
+                ],
+                "correctAnswer": "The high of the pattern",
+                "explanation": "If prices surpass the extreme high of the upper shadow, the bearish reversal thesis is invalidated."
+            },
+            {
+                "question": "How should the lower shadow of a Shooting Star look?",
+                "options": [
+                    "It should not exist or be very small",
+                    "It must be twice the length of the real body",
+                    "It must be equal to the upper shadow",
+                    "It must be exactly 5 points long"
+                ],
+                "correctAnswer": "It should not exist or be very small",
+                "explanation": "By definition, the open and close should be near the low of the day, leaving little to no lower shadow."
+            },
+            {
+                "question": "When does a risk-taker initiate a trade based on a Shooting Star?",
+                "options": [
+                    "On the same day around 3:20 PM",
+                    "The next morning at 9:15 AM",
+                    "After waiting for 3 red candles",
+                    "Only when the RSI hits 30"
+                ],
+                "correctAnswer": "On the same day around 3:20 PM",
+                "explanation": "A risk-taker validates the pattern near the market close and enters the short trade immediately."
+            },
+            {
+                "question": "When does a risk-averse trader initiate a trade on a Shooting Star?",
+                "options": [
+                    "The next day, confirming it forms a red candle",
+                    "The same day at the open",
+                    "The same day at 3:20 PM",
+                    "A week after the pattern"
+                ],
+                "correctAnswer": "The next day, confirming it forms a red candle",
+                "explanation": "Waiting for a red candle the following day confirms the 'Sell weakness' rule."
+            },
+            {
+                "question": "What common feature does the Shooting Star share with the Paper Umbrella?",
+                "options": [
+                    "A small real body",
+                    "A long lower shadow",
+                    "A long upper shadow",
+                    "Both only appear in downtrends"
+                ],
+                "correctAnswer": "A small real body",
+                "explanation": "Both patterns are characterized by a small real body at one extreme of the daily range."
+            },
+            {
+                "question": "If a trader shorts at 1417 and the high is 1453, what action is taken if the price hits 1454?",
+                "options": [
+                    "Exit the trade and book a loss",
+                    "Hold the trade and wait",
+                    "Double the short position",
+                    "Buy call options"
+                ],
+                "correctAnswer": "Exit the trade and book a loss",
+                "explanation": "The stoploss is breached, meaning the trade is no longer valid and exiting is the best risk management."
+            },
+            {
+                "question": "Why is the Shooting Star considered a very popular pattern?",
+                "options": [
+                    "The price action it captures is quite powerful",
+                    "It appears every single day",
+                    "It guarantees profits",
+                    "It does not require a stoploss"
+                ],
+                "correctAnswer": "The price action it captures is quite powerful",
+                "explanation": "The dramatic intraday reversal from bullish highs to a weak close provides a strong bearish signal."
+            },
+            {
+                "question": "What does the opening of a Shooting Star typically look like relative to the prior trend?",
+                "options": [
+                    "It usually gaps up or opens higher",
+                    "It gaps down heavily",
+                    "It opens exactly flat",
+                    "It is unrelated to the prior close"
+                ],
+                "correctAnswer": "It usually gaps up or opens higher",
+                "explanation": "Bulls initially control the market, pushing the open higher before the bears take over."
+            },
+            {
+                "question": "Is the Shooting Star a multiple or single candlestick pattern?",
+                "options": [
+                    "Single candlestick pattern",
+                    "Two-candle pattern",
+                    "Three-candle pattern",
+                    "Four-candle pattern"
+                ],
+                "correctAnswer": "Single candlestick pattern",
+                "explanation": "It derives its entire signal from the price action of one individual trading session."
+            }
+        ]
+    },
+    "Engulfing Pattern": {
+        "imagePath": "/assets/images/Engulfing_Pattern.png",
+        "description": "An Engulfing Pattern is a multiple candlestick pattern unfolding over two days. A smaller day 1 candle is completely 'engulfed' by a larger, oppositely colored day 2 candle, signaling a sudden and powerful reversal.",
+        "sentiment": "Neutral",
+        "quizBank": [
+            {
+                "question": "How many trading sessions does an Engulfing Pattern need to evolve?",
+                "options": [
+                    "Two",
+                    "One",
+                    "Three",
+                    "Four"
+                ],
+                "correctAnswer": "Two",
+                "explanation": "It is a two-candlestick pattern consisting of P1 (day 1) and P2 (day 2)."
+            },
+            {
+                "question": "Where must a Bullish Engulfing pattern appear to be valid?",
+                "options": [
+                    "At the bottom of a downtrend",
+                    "At the top of an uptrend",
+                    "In a sideways market",
+                    "After a Doji cluster"
+                ],
+                "correctAnswer": "At the bottom of a downtrend",
+                "explanation": "It is a bottom reversal pattern that breaks a bearish trend."
+            },
+            {
+                "question": "In a Bullish Engulfing pattern, what are the colors of P1 and P2?",
+                "options": [
+                    "P1 is red, P2 is blue/green",
+                    "P1 is blue/green, P2 is red",
+                    "Both are red",
+                    "Both are blue/green"
+                ],
+                "correctAnswer": "P1 is red, P2 is blue/green",
+                "explanation": "The red candle confirms the downtrend, while the large blue candle shows sudden bullish domination."
+            },
+            {
+                "question": "What is the defining visual trait of an Engulfing pattern?",
+                "options": [
+                    "P2's real body completely engulfs P1's real body",
+                    "P1's real body completely engulfs P2's real body",
+                    "P1 and P2 are exactly the same size",
+                    "P2 must gap down heavily"
+                ],
+                "correctAnswer": "P2's real body completely engulfs P1's real body",
+                "explanation": "The larger body of day 2 'eats' or completely overlaps the smaller body of day 1."
+            },
+            {
+                "question": "Where is the stoploss placed for a Bullish Engulfing trade?",
+                "options": [
+                    "The lowest low between P1 and P2",
+                    "The lowest close between P1 and P2",
+                    "The highest high of P2",
+                    "A 5% trailing stop"
+                ],
+                "correctAnswer": "The lowest low between P1 and P2",
+                "explanation": "The extreme bottom of the two-day formation acts as the support and stoploss level."
+            },
+            {
+                "question": "Where does a Bearish Engulfing pattern appear?",
+                "options": [
+                    "At the top end of an uptrend",
+                    "At the bottom of a downtrend",
+                    "In the middle of a sideways range",
+                    "Only on moving averages"
+                ],
+                "correctAnswer": "At the top end of an uptrend",
+                "explanation": "It is a top reversal pattern that signals the end of a bullish rally."
+            },
+            {
+                "question": "In a Bearish Engulfing pattern, what are the colors of P1 and P2?",
+                "options": [
+                    "P1 is blue/green, P2 is red",
+                    "P1 is red, P2 is blue/green",
+                    "Both are red",
+                    "Both are blue/green"
+                ],
+                "correctAnswer": "P1 is blue/green, P2 is red",
+                "explanation": "P1 continues the bullish trend, but the large red P2 completely engulfs it with unexpected selling pressure."
+            },
+            {
+                "question": "Where is the stoploss placed for a short trade on a Bearish Engulfing pattern?",
+                "options": [
+                    "The highest high between P1 and P2",
+                    "The lowest low between P1 and P2",
+                    "The open of P1",
+                    "The close of P2"
+                ],
+                "correctAnswer": "The highest high between P1 and P2",
+                "explanation": "The peak of the formation acts as resistance; breaching it invalidates the bearish reversal."
+            },
+            {
+                "question": "What does a Bullish Engulfing pattern imply psychologically?",
+                "options": [
+                    "Bulls made a sudden, successful attempt to break the bearish trend",
+                    "Bears are consolidating their positions",
+                    "Retail traders are selling off",
+                    "The market will close early"
+                ],
+                "correctAnswer": "Bulls made a sudden, successful attempt to break the bearish trend",
+                "explanation": "The sudden strong buying on P2 rattles the bears and signals a shift in market sentiment."
+            },
+            {
+                "question": "Do the upper and lower shadows need to be engulfed for the pattern to be valid?",
+                "options": [
+                    "No, just the real bodies being engulfed is generally sufficient",
+                    "Yes, shadows must be strictly engulfed",
+                    "Shadows must never exist on P2",
+                    "Shadows must be exactly equal"
+                ],
+                "correctAnswer": "No, just the real bodies being engulfed is generally sufficient",
+                "explanation": "While sticklers might object, practical trading usually only requires the real body of P1 to be engulfed by P2's body."
+            },
+            {
+                "question": "When does a risk-taker initiate a trade on an Engulfing pattern?",
+                "options": [
+                    "Near the close of P2 (around 3:20 PM)",
+                    "At the open of P2",
+                    "At the close of P1",
+                    "On P3 after confirmation"
+                ],
+                "correctAnswer": "Near the close of P2 (around 3:20 PM)",
+                "explanation": "By checking near the close of P2, the trader verifies the engulfing condition and enters early."
+            },
+            {
+                "question": "When does a risk-averse trader initiate a trade on a Bearish Engulfing pattern?",
+                "options": [
+                    "The day after P2, confirming it forms a red candle",
+                    "The day after P2, confirming it forms a blue candle",
+                    "On P2 near the close",
+                    "Immediately at the open of P2"
+                ],
+                "correctAnswer": "The day after P2, confirming it forms a red candle",
+                "explanation": "A risk-averse trader waits for day 3 (P3) to ensure continued selling weakness before shorting."
+            },
+            {
+                "question": "What happens if a Doji follows an Engulfing pattern?",
+                "options": [
+                    "It tends to catalyze the pattern's evolution by adding panic",
+                    "It immediately cancels the trade setup",
+                    "It forces the trader to reverse position",
+                    "It shrinks the stoploss distance"
+                ],
+                "correctAnswer": "It tends to catalyze the pattern's evolution by adding panic",
+                "explanation": "Panic from the engulfing combined with uncertainty from a Doji often triggers a sharper directional move."
+            },
+            {
+                "question": "How does a Piercing Pattern differ from a Bullish Engulfing?",
+                "options": [
+                    "P2 engulfs between 50% and 100% of P1, not completely",
+                    "P2 is a red candle instead of blue",
+                    "It appears in an uptrend",
+                    "It takes 3 days to form"
+                ],
+                "correctAnswer": "P2 engulfs between 50% and 100% of P1, not completely",
+                "explanation": "A Piercing Pattern is essentially a partial engulfing where the second candle covers at least half of the first."
+            },
+            {
+                "question": "How does a Dark Cloud Cover differ from a Bearish Engulfing?",
+                "options": [
+                    "P2 engulfs between 50% and 100% of P1, not completely",
+                    "P2 completely engulfs P1 and P0",
+                    "It is a bullish reversal pattern",
+                    "It has no shadows"
+                ],
+                "correctAnswer": "P2 engulfs between 50% and 100% of P1, not completely",
+                "explanation": "Dark Cloud Cover is the inverse of a Piercing Pattern; the red P2 partially, rather than completely, covers the blue P1."
+            }
+        ]
+    },
+    "Star Pattern": {
+        "imagePath": "/assets/images/Star_Pattern.png",
+        "description": "Star patterns (Morning Star and Evening Star) are three-candlestick reversal formations. They feature a strong directional candle, a gapping 'star' candle (often a Doji or Spinning Top) showing indecision, and a third candle reversing the original trend.",
+        "sentiment": "Neutral",
+        "quizBank": [
+            {
+                "question": "How many consecutive candlesticks make up a Morning or Evening Star pattern?",
+                "options": [
+                    "Three",
+                    "Two",
+                    "One",
+                    "Four"
+                ],
+                "correctAnswer": "Three",
+                "explanation": "Star patterns require three trading sessions to evolve (P1, P2, and P3)."
+            },
+            {
+                "question": "Where does a Morning Star appear?",
+                "options": [
+                    "At the bottom of a downtrend",
+                    "At the top of an uptrend",
+                    "In the middle of a range",
+                    "After a gap up only"
+                ],
+                "correctAnswer": "At the bottom of a downtrend",
+                "explanation": "The Morning Star is a bullish reversal pattern that stops a market decline."
+            },
+            {
+                "question": "What is the typical sequence of candles in a Morning Star?",
+                "options": [
+                    "Red candle, Gap down Doji/Spinning top, Gap up Blue candle",
+                    "Blue candle, Gap up Doji, Gap down Red candle",
+                    "Three red candles",
+                    "Three blue candles"
+                ],
+                "correctAnswer": "Red candle, Gap down Doji/Spinning top, Gap up Blue candle",
+                "explanation": "P1 continues the downtrend, P2 shows indecision with a gap down, and P3 reverses with a gap up and bullish close."
+            },
+            {
+                "question": "If P2 in a Morning Star is a Doji, what is the pattern specifically called?",
+                "options": [
+                    "Morning Doji Star",
+                    "Shooting Star",
+                    "Evening Doji Star",
+                    "Marubozu Star"
+                ],
+                "correctAnswer": "Morning Doji Star",
+                "explanation": "A Doji in the middle position adds 'Doji' to the pattern name, emphasizing the extreme indecision."
+            },
+            {
+                "question": "Where is the stoploss placed for a long trade on a Morning Star?",
+                "options": [
+                    "The lowest low of the pattern",
+                    "The highest high of the pattern",
+                    "The open of P1",
+                    "The close of P3"
+                ],
+                "correctAnswer": "The lowest low of the pattern",
+                "explanation": "The lowest point reached during the three-day formation is the ultimate support level."
+            },
+            {
+                "question": "Where does an Evening Star appear?",
+                "options": [
+                    "At the top of an uptrend",
+                    "At the bottom of a downtrend",
+                    "In a sideways drift",
+                    "Only on weekly charts"
+                ],
+                "correctAnswer": "At the top of an uptrend",
+                "explanation": "The Evening Star is a bearish equivalent that signals the end of a bullish rally."
+            },
+            {
+                "question": "What is the typical sequence of candles in an Evening Star?",
+                "options": [
+                    "Blue candle, Gap up Doji/Spinning top, Gap down Red candle",
+                    "Red candle, Gap down Doji, Gap up Blue candle",
+                    "Three Blue candles",
+                    "Three Dojis"
+                ],
+                "correctAnswer": "Blue candle, Gap up Doji/Spinning top, Gap down Red candle",
+                "explanation": "P1 shows bullish momentum, P2 gaps up but stalls in indecision, and P3 gaps down reflecting bearish takeover."
+            },
+            {
+                "question": "Where is the stoploss placed for a short trade on an Evening Star?",
+                "options": [
+                    "The highest high of the pattern",
+                    "The lowest low of the pattern",
+                    "The open of P3",
+                    "The close of P1"
+                ],
+                "correctAnswer": "The highest high of the pattern",
+                "explanation": "The peak of the three-day pattern acts as the resistance level; a breach invalidates the bearish signal."
+            },
+            {
+                "question": "In the absence of P2, what would P1 and P3 of a Morning Star look like?",
+                "options": [
+                    "A Bullish Engulfing pattern",
+                    "A Bearish Engulfing pattern",
+                    "A Shooting Star",
+                    "A Double Top"
+                ],
+                "correctAnswer": "A Bullish Engulfing pattern",
+                "explanation": "If the middle indecision candle was removed, the large blue P3 would effectively engulf the red P1."
+            },
+            {
+                "question": "Do you generally need to wait for a 4th day confirmation to trade a Star pattern?",
+                "options": [
+                    "No, both risk-averse and risk-taker can enter on P3",
+                    "Yes, always wait for day 4",
+                    "Only for Morning Stars",
+                    "Only for Evening Stars"
+                ],
+                "correctAnswer": "No, both risk-averse and risk-taker can enter on P3",
+                "explanation": "Because it already evolves over 3 days, the confirmation is baked into P3, allowing immediate entry."
+            },
+            {
+                "question": "What does a gap down opening on P2 of a Morning Star portray initially?",
+                "options": [
+                    "Bearish enthusiasm and dominance",
+                    "Bullish strength",
+                    "Total market indifference",
+                    "A trading halt"
+                ],
+                "correctAnswer": "Bearish enthusiasm and dominance",
+                "explanation": "Sellers are so eager they sell below the previous day's close, but the subsequent Doji shows their momentum stalled."
+            },
+            {
+                "question": "What does the P3 red candle in an Evening Star indicate psychologically?",
+                "options": [
+                    "Sellers are taking control, sending bulls into panic",
+                    "Buyers are aggressively accumulating",
+                    "The market is stabilizing",
+                    "Institutional investors are absent"
+                ],
+                "correctAnswer": "Sellers are taking control, sending bulls into panic",
+                "explanation": "The gap down and strong red close shatters the bulls' confidence from P1."
+            },
+            {
+                "question": "What price requirement exists for P3 in a Morning Star?",
+                "options": [
+                    "It should manage to close above P1's red candle opening",
+                    "It must close exactly at P1's close",
+                    "It must have a long lower shadow",
+                    "It must gap down"
+                ],
+                "correctAnswer": "It should manage to close above P1's red candle opening",
+                "explanation": "To show true reversal strength, P3 needs to recover the losses incurred during P1's session."
+            },
+            {
+                "question": "What price requirement exists for P3 in an Evening Star?",
+                "options": [
+                    "It should close lower than the opening price of P1",
+                    "It must close higher than P2's high",
+                    "It must be a Marubozu",
+                    "It must gap up"
+                ],
+                "correctAnswer": "It should close lower than the opening price of P1",
+                "explanation": "A strong bearish reversal requires P3 to wipe out the bullish gains created on P1."
+            },
+            {
+                "question": "How are Star patterns related to the concept of 'Gaps'?",
+                "options": [
+                    "They rely heavily on gap up and gap down openings for P2 and P3",
+                    "Gaps invalidate Star patterns",
+                    "Star patterns never have gaps",
+                    "Gaps only matter for the weekly timeframe"
+                ],
+                "correctAnswer": "They rely heavily on gap up and gap down openings for P2 and P3",
+                "explanation": "The structural isolation of the 'star' (P2) is created by a gap leading into it and a gap leading out of it."
+            }
+        ]
+    },
+    "Moving Averages": {
+        "imagePath": "/assets/images/Moving_Averages.png",
+        "description": "Moving Averages (MA) are lagging trend indicators that smooth out price data. Exponential Moving Averages (EMA) assign more weight to recent prices, making them more responsive than Simple Moving Averages (SMA).",
+        "sentiment": "Neutral",
+        "quizBank": [
+            {
+                "question": "What is the primary function of a Moving Average?",
+                "options": [
+                    "It acts as a trend indicator",
+                    "It predicts exact market tops",
+                    "It measures trading volume",
+                    "It measures bid-ask spread"
+                ],
+                "correctAnswer": "It acts as a trend indicator",
+                "explanation": "Moving averages smooth out daily price fluctuations to reveal the underlying directional trend."
+            },
+            {
+                "question": "What makes a 'Moving' Average different from a standard average?",
+                "options": [
+                    "It drops the oldest data point to include the newest one",
+                    "It constantly changes the number of days",
+                    "It only averages volume",
+                    "It moves visually but the number is static"
+                ],
+                "correctAnswer": "It drops the oldest data point to include the newest one",
+                "explanation": "As time moves forward, the dataset 'moves' by excluding the oldest day and adding the latest closing price."
+            },
+            {
+                "question": "What is the key difference between SMA and EMA?",
+                "options": [
+                    "EMA gives more weight to recent data; SMA gives equal weight",
+                    "SMA gives more weight to recent data; EMA gives equal weight",
+                    "EMA uses volume; SMA uses price",
+                    "SMA is exponential; EMA is simple"
+                ],
+                "correctAnswer": "EMA gives more weight to recent data; SMA gives equal weight",
+                "explanation": "EMA scales the data based on 'newness', while SMA treats a 50-day-old price identically to today's price."
+            },
+            {
+                "question": "Why is giving more weight to recent data (EMA) conceptually logical in technical analysis?",
+                "options": [
+                    "Because markets discount everything in the latest price",
+                    "Because older data is always wrong",
+                    "Because volume is higher today",
+                    "Because formulas require it"
+                ],
+                "correctAnswer": "Because markets discount everything in the latest price",
+                "explanation": "The newest price reflects all known and unknown current information, making it more relevant than older prices."
+            },
+            {
+                "question": "What is a basic rule for buying using a single Moving Average system?",
+                "options": [
+                    "Buy when the current price turns greater than the MA",
+                    "Buy when the current price drops below the MA",
+                    "Buy when the MA becomes totally flat",
+                    "Buy when volume exceeds the MA"
+                ],
+                "correctAnswer": "Buy when the current price turns greater than the MA",
+                "explanation": "Price crossing above the moving average line signals that short-term momentum is turning bullish."
+            },
+            {
+                "question": "When does a basic single MA system signal an exit (square off) for a long position?",
+                "options": [
+                    "When the current price turns lesser than the MA",
+                    "When the price hits an all-time high",
+                    "When the EMA crosses 200",
+                    "After exactly 50 days"
+                ],
+                "correctAnswer": "When the current price turns lesser than the MA",
+                "explanation": "Price crossing below the moving average suggests the bullish trend is ending."
+            },
+            {
+                "question": "What is a 'whipsaw' in the context of moving averages?",
+                "options": [
+                    "A false trading signal causing a quick loss",
+                    "A massive profitable rally",
+                    "A type of candlestick pattern",
+                    "A sudden spike in volume"
+                ],
+                "correctAnswer": "A false trading signal causing a quick loss",
+                "explanation": "Whipsaws occur when the price crosses the MA briefly and reverses, triggering a false entry and immediate exit."
+            },
+            {
+                "question": "How can traders reduce the occurrence of whipsaws?",
+                "options": [
+                    "By using a Moving Average Crossover system",
+                    "By using only 1-day MAs",
+                    "By ignoring price charts entirely",
+                    "By trading only illiquid stocks"
+                ],
+                "correctAnswer": "By using a Moving Average Crossover system",
+                "explanation": "A crossover system requires two MAs to cross, which smooths out the noise and filters many false signals."
+            },
+            {
+                "question": "In a Moving Average Crossover system (e.g., 9 EMA and 21 EMA), when is a buy signal generated?",
+                "options": [
+                    "When the shorter EMA crosses above the longer EMA",
+                    "When the longer EMA crosses above the shorter EMA",
+                    "When the price touches the 21 EMA",
+                    "When the 9 EMA turns flat"
+                ],
+                "correctAnswer": "When the shorter EMA crosses above the longer EMA",
+                "explanation": "The shorter MA crossing above the longer MA indicates accelerating bullish momentum."
+            },
+            {
+                "question": "What is a major disadvantage of Moving Averages?",
+                "options": [
+                    "They are lagging indicators that generate signals after the event",
+                    "They are too fast and predict the future incorrectly",
+                    "They only work on weekly charts",
+                    "They cannot be computed for stocks"
+                ],
+                "correctAnswer": "They are lagging indicators that generate signals after the event",
+                "explanation": "Because they are averages of past data, they confirm a trend that has already started rather than predicting it."
+            },
+            {
+                "question": "In which type of market do Moving Averages work best?",
+                "options": [
+                    "Trending markets",
+                    "Sideways/Ranging markets",
+                    "Highly volatile flat markets",
+                    "Markets with no volume"
+                ],
+                "correctAnswer": "Trending markets",
+                "explanation": "MAs are trend-following systems; they capture large moves but fail in sideways markets by generating whipsaws."
+            },
+            {
+                "question": "Which EMA combination is commonly used for short-term trades (a few trading sessions)?",
+                "options": [
+                    "9 day EMA with 21 day EMA",
+                    "50 day EMA with 100 day EMA",
+                    "100 day EMA with 200 day EMA",
+                    "25 day EMA with 50 day EMA"
+                ],
+                "correctAnswer": "9 day EMA with 21 day EMA",
+                "explanation": "The 9 and 21 EMA react quickly to recent price changes, making them suitable for short-term holding periods."
+            },
+            {
+                "question": "Which EMA combination is often used to identify long-term investment opportunities?",
+                "options": [
+                    "100 day EMA with 200 day EMA",
+                    "9 day EMA with 21 day EMA",
+                    "25 day EMA with 50 day EMA",
+                    "5 day EMA with 10 day EMA"
+                ],
+                "correctAnswer": "100 day EMA with 200 day EMA",
+                "explanation": "These longer moving averages filter out short-term noise to capture multi-month or multi-year trends."
+            },
+            {
+                "question": "What happens to the number of trading signals as the timeframe of the MAs increases?",
+                "options": [
+                    "The number of trading signals decreases",
+                    "The number of trading signals increases",
+                    "The number remains exactly the same",
+                    "Signals become entirely random"
+                ],
+                "correctAnswer": "The number of trading signals decreases",
+                "explanation": "Longer MAs cross less frequently, providing fewer but often more reliable long-term signals."
+            },
+            {
+                "question": "Is the 50-day EMA a leading or lagging indicator?",
+                "options": [
+                    "Lagging indicator",
+                    "Leading indicator",
+                    "Predictive indicator",
+                    "Volume indicator"
+                ],
+                "correctAnswer": "Lagging indicator",
+                "explanation": "All moving averages are based on past prices and therefore lag the current market price action."
+            }
+        ]
+    },
+    "MACD": {
+        "imagePath": "/assets/images/MACD.png",
+        "description": "MACD (Moving Average Convergence and Divergence) is a trend-following momentum indicator. It uses the difference between a 12-day and 26-day EMA, and plots it against a 9-day EMA signal line to identify buy and sell crossovers.",
+        "sentiment": "Neutral",
+        "quizBank": [
+            {
+                "question": "What does MACD stand for?",
+                "options": [
+                    "Moving Average Convergence and Divergence",
+                    "Momentum Average Cross Direction",
+                    "Market Average Convergence Divergence",
+                    "Moving Average Cost Direction"
+                ],
+                "correctAnswer": "Moving Average Convergence and Divergence",
+                "explanation": "It tracks the convergence (moving closer) and divergence (moving apart) of two moving averages."
+            },
+            {
+                "question": "Who developed the MACD indicator?",
+                "options": [
+                    "Gerald Appel",
+                    "Welles Wilder",
+                    "John Bollinger",
+                    "Steve Nison"
+                ],
+                "correctAnswer": "Gerald Appel",
+                "explanation": "Gerald Appel developed MACD in the late seventies."
+            },
+            {
+                "question": "What are the standard EMA periods used to calculate the core MACD line?",
+                "options": [
+                    "12-day EMA and 26-day EMA",
+                    "9-day EMA and 21-day EMA",
+                    "50-day EMA and 100-day EMA",
+                    "5-day EMA and 15-day EMA"
+                ],
+                "correctAnswer": "12-day EMA and 26-day EMA",
+                "explanation": "The standard MACD subtracts the 26-day EMA from the 12-day EMA."
+            },
+            {
+                "question": "How is the 'Signal Line' in MACD calculated?",
+                "options": [
+                    "It is a 9-day EMA of the MACD line",
+                    "It is the 26-day EMA of price",
+                    "It is a 9-day SMA of volume",
+                    "It is a 12-day SMA of the MACD line"
+                ],
+                "correctAnswer": "It is a 9-day EMA of the MACD line",
+                "explanation": "The signal line is an EMA of the MACD values themselves, designed to trigger crossover signals."
+            },
+            {
+                "question": "When does the MACD system generate a buy signal?",
+                "options": [
+                    "When the MACD line crosses above the Signal line",
+                    "When the MACD line crosses below the Signal line",
+                    "When MACD hits exactly zero",
+                    "When the 26 EMA crosses the 12 EMA"
+                ],
+                "correctAnswer": "When the MACD line crosses above the Signal line",
+                "explanation": "The MACD line becoming greater than its 9-day EMA signals accelerating bullish momentum."
+            },
+            {
+                "question": "When does the MACD system generate a sell signal?",
+                "options": [
+                    "When the MACD line crosses below the Signal line",
+                    "When the MACD line crosses above the Signal line",
+                    "When the price hits the 9 EMA",
+                    "When MACD hits 100"
+                ],
+                "correctAnswer": "When the MACD line crosses below the Signal line",
+                "explanation": "The MACD line falling below its 9-day EMA signals that bearish momentum is taking over."
+            },
+            {
+                "question": "What price point is typically used to calculate the EMAs for MACD?",
+                "options": [
+                    "Closing prices",
+                    "Opening prices",
+                    "High prices",
+                    "Low prices"
+                ],
+                "correctAnswer": "Closing prices",
+                "explanation": "The EMAs in MACD calculation are traditionally based on the daily closing prices."
+            },
+            {
+                "question": "What does 'convergence' refer to in MACD?",
+                "options": [
+                    "The two moving averages moving towards each other",
+                    "The price moving towards volume",
+                    "The moving averages expanding infinitely",
+                    "The signal line staying totally flat"
+                ],
+                "correctAnswer": "The two moving averages moving towards each other",
+                "explanation": "Convergence means the gap between the 12 EMA and 26 EMA is shrinking."
+            },
+            {
+                "question": "What does 'divergence' refer to in MACD?",
+                "options": [
+                    "The two moving averages moving away from each other",
+                    "The moving averages moving towards each other",
+                    "The price dropping to zero",
+                    "The signal line crossing price"
+                ],
+                "correctAnswer": "The two moving averages moving away from each other",
+                "explanation": "Divergence means the gap between the 12 EMA and 26 EMA is widening, usually indicating strong trend momentum."
+            },
+            {
+                "question": "What kind of indicator is MACD classified as?",
+                "options": [
+                    "A trend-following momentum system",
+                    "A pure leading indicator",
+                    "A volatility band",
+                    "An order flow volume profile"
+                ],
+                "correctAnswer": "A trend-following momentum system",
+                "explanation": "Because it is built on moving averages, it follows trends but also shows momentum via the crossovers."
+            },
+            {
+                "question": "In what market conditions does MACD work best?",
+                "options": [
+                    "Strong trending markets",
+                    "Sideways / non-trending markets",
+                    "Low liquidity markets",
+                    "Perfectly flat markets"
+                ],
+                "correctAnswer": "Strong trending markets",
+                "explanation": "Like most moving average systems, MACD captures large moves in trends but can give false signals in sideways chop."
+            },
+            {
+                "question": "Can the standard 12, 26, 9 parameters of MACD be changed?",
+                "options": [
+                    "Yes, they can be changed to any preferred timeframe",
+                    "No, they are locked by the exchange",
+                    "No, Gerald Appel forbid it",
+                    "Yes, but only to 50 and 100"
+                ],
+                "correctAnswer": "Yes, they can be changed to any preferred timeframe",
+                "explanation": "The parameters are not set in stone, though many traders prefer to use the original defaults."
+            },
+            {
+                "question": "If 12-day EMA is 6198 and 26-day EMA is 6153, what is the MACD line value?",
+                "options": [
+                    "45",
+                    "-45",
+                    "12351",
+                    "0"
+                ],
+                "correctAnswer": "45",
+                "explanation": "The MACD line is simply 12 EMA minus 26 EMA (6198 - 6153 = 45)."
+            },
+            {
+                "question": "How is MACD typically displayed on charting software?",
+                "options": [
+                    "Plotted as an oscillator below the main price chart",
+                    "Overlaid directly on the candlesticks",
+                    "As vertical volume bars",
+                    "As horizontal resistance lines"
+                ],
+                "correctAnswer": "Plotted as an oscillator below the main price chart",
+                "explanation": "MACD is an oscillator, so it is graphed in a separate window below the price action."
+            },
+            {
+                "question": "How should traders utilize MACD in their trading checklist?",
+                "options": [
+                    "As a tool to confirm decisions, adjusting position size if it aligns",
+                    "As the sole reason to buy or sell a stock",
+                    "By ignoring it entirely for short-term trades",
+                    "By using it only to set stoplosses"
+                ],
+                "correctAnswer": "As a tool to confirm decisions, adjusting position size if it aligns",
+                "explanation": "It provides secondary confirmation to primary signals (like candlesticks and S&R), justifying larger bet sizes when aligned."
+            }
+        ]
+    },
+    "Bollinger Bands": {
+        "imagePath": "/assets/images/Bollinger_Bands.png",
+        "description": "Bollinger Bands measure market volatility and identify overbought/oversold extremes. The indicator consists of a 20-day SMA middle band with upper and lower bands positioned two standard deviations away.",
+        "sentiment": "Neutral",
+        "quizBank": [
+            {
+                "question": "Who introduced Bollinger Bands?",
+                "options": [
+                    "John Bollinger",
+                    "Welles Wilder",
+                    "Gerald Appel",
+                    "Charles Dow"
+                ],
+                "correctAnswer": "John Bollinger",
+                "explanation": "They were introduced by John Bollinger in the 1980s."
+            },
+            {
+                "question": "What is the primary mathematical component used to calculate the outer Bollinger Bands?",
+                "options": [
+                    "Standard Deviation",
+                    "Exponential Moving Average",
+                    "Average True Range",
+                    "Volume Weighted Price"
+                ],
+                "correctAnswer": "Standard Deviation",
+                "explanation": "The upper and lower bands are calculated by adding and subtracting standard deviations from the middle SMA."
+            },
+            {
+                "question": "What does the middle line of a standard Bollinger Band represent?",
+                "options": [
+                    "20-day Simple Moving Average (SMA)",
+                    "14-day Exponential Moving Average (EMA)",
+                    "Volume average",
+                    "The exact closing price"
+                ],
+                "correctAnswer": "20-day Simple Moving Average (SMA)",
+                "explanation": "The middle band is a standard 20-period simple moving average of the closing prices."
+            },
+            {
+                "question": "How is the upper Bollinger Band traditionally calculated?",
+                "options": [
+                    "+2 Standard Deviations of the middle line",
+                    "+1 Standard Deviation of the middle line",
+                    "Middle line + Average True Range",
+                    "Highest high of the last 20 days"
+                ],
+                "correctAnswer": "+2 Standard Deviations of the middle line",
+                "explanation": "The upper band plots 2 standard deviations above the 20-day SMA to mark extreme high volatility boundaries."
+            },
+            {
+                "question": "How is the lower Bollinger Band traditionally calculated?",
+                "options": [
+                    "-2 Standard Deviations of the middle line",
+                    "-1 Standard Deviation of the middle line",
+                    "Middle line - Average True Range",
+                    "Lowest low of the last 20 days"
+                ],
+                "correctAnswer": "-2 Standard Deviations of the middle line",
+                "explanation": "The lower band plots 2 standard deviations below the 20-day SMA to mark extreme low volatility boundaries."
+            },
+            {
+                "question": "What does standard deviation measure in finance?",
+                "options": [
+                    "The variance or volatility of a stock price from its average",
+                    "The total volume traded in a day",
+                    "The exact future direction of a trend",
+                    "The number of shares outstanding"
+                ],
+                "correctAnswer": "The variance or volatility of a stock price from its average",
+                "explanation": "Standard deviation is a statistical concept used to quantify market volatility."
+            },
+            {
+                "question": "What is a common trading expectation when the price touches the upper Bollinger Band?",
+                "options": [
+                    "The stock is overbought and may revert to the average",
+                    "The stock is oversold and will double in price",
+                    "The stock will be delisted immediately",
+                    "Volatility has hit absolute zero"
+                ],
+                "correctAnswer": "The stock is overbought and may revert to the average",
+                "explanation": "Hitting the upper band suggests the price is statistically expensive, creating shorting opportunities for mean reversion."
+            },
+            {
+                "question": "What is a common trading expectation when the price touches the lower Bollinger Band?",
+                "options": [
+                    "The stock is oversold and may revert to the average",
+                    "The stock is overbought and will crash",
+                    "The trend will continue downward forever",
+                    "Trading volume will halt"
+                ],
+                "correctAnswer": "The stock is oversold and may revert to the average",
+                "explanation": "Hitting the lower band suggests the price is statistically cheap, creating buying opportunities for mean reversion."
+            },
+            {
+                "question": "What is 'envelope expansion' in the context of Bollinger Bands?",
+                "options": [
+                    "The bands widen rapidly during a strong momentum trend",
+                    "The bands contract tightly during low volume",
+                    "The middle SMA turns perfectly horizontal",
+                    "The bands cross each other"
+                ],
+                "correctAnswer": "The bands widen rapidly during a strong momentum trend",
+                "explanation": "When prices trend heavily in one direction, volatility increases, forcing the upper and lower bands to expand outward."
+            },
+            {
+                "question": "In what type of market do Bollinger Band reversal signals fail most often?",
+                "options": [
+                    "Strong trending markets",
+                    "Sideways markets",
+                    "Ranging markets",
+                    "Consolidating markets"
+                ],
+                "correctAnswer": "Strong trending markets",
+                "explanation": "During a strong trend, the price can 'ride' the band for a long time, causing mean-reversion trades to fail."
+            },
+            {
+                "question": "In what type of market do Bollinger Bands work best for reversal trading?",
+                "options": [
+                    "Sideways/Ranging markets",
+                    "Strong uptrends",
+                    "Strong downtrends",
+                    "Breakout markets"
+                ],
+                "correctAnswer": "Sideways/Ranging markets",
+                "explanation": "In sideways markets, prices consistently bounce between the upper and lower bands like boundaries."
+            },
+            {
+                "question": "If the 20-day SMA is 7800 and the 1 Standard Deviation is 75, what is the Upper Band?",
+                "options": [
+                    "7950",
+                    "7875",
+                    "7650",
+                    "8000"
+                ],
+                "correctAnswer": "7950",
+                "explanation": "Upper Band = SMA + (2 * SD) = 7800 + (2 * 75) = 7950."
+            },
+            {
+                "question": "If the 20-day SMA is 7800 and the 1 Standard Deviation is 75, what is the Lower Band?",
+                "options": [
+                    "7650",
+                    "7875",
+                    "7950",
+                    "7500"
+                ],
+                "correctAnswer": "7650",
+                "explanation": "Lower Band = SMA - (2 * SD) = 7800 - (2 * 75) = 7650."
+            },
+            {
+                "question": "What should a trader do if a Bollinger Band trade does not move in their favor almost immediately?",
+                "options": [
+                    "Start validating the possibility of an envelope expansion",
+                    "Double the trade size",
+                    "Hold the trade indefinitely",
+                    "Ignore the bands and use RSI"
+                ],
+                "correctAnswer": "Start validating the possibility of an envelope expansion",
+                "explanation": "If mean reversion fails quickly, it often signals a breakout/expansion, requiring the trader to abandon the reversal thesis."
+            },
+            {
+                "question": "Are the target prices in a standard Bollinger Band mean-reversion trade fixed?",
+                "options": [
+                    "The target is generally the middle moving average",
+                    "The target is 10% above the upper band",
+                    "The target is the previous day's open",
+                    "There are no targets in BB trades"
+                ],
+                "correctAnswer": "The target is generally the middle moving average",
+                "explanation": "Because the strategy is based on reverting to the mean, the middle SMA acts as the logical target."
+            }
+        ]
+    },
+    "Relative Strength Index": {
+        "imagePath": "/assets/images/RSI.png",
+        "description": "The Relative Strength Index (RSI) is a leading momentum oscillator oscillating between 0 and 100. It measures the internal strength of a security to identify overbought (>70) and oversold (<30) conditions.",
+        "sentiment": "Neutral",
+        "quizBank": [
+            {
+                "question": "What does RSI stand for?",
+                "options": [
+                    "Relative Strength Index",
+                    "Relative Stock Indicator",
+                    "Rapid Swing Index",
+                    "Relative Sales Index"
+                ],
+                "correctAnswer": "Relative Strength Index",
+                "explanation": "It measures the relative strength of recent price gains against recent price losses."
+            },
+            {
+                "question": "Who developed the RSI indicator?",
+                "options": [
+                    "J. Welles Wilder",
+                    "John Bollinger",
+                    "Gerald Appel",
+                    "Steve Nison"
+                ],
+                "correctAnswer": "J. Welles Wilder",
+                "explanation": "Welles Wilder developed RSI and introduced it in his 1978 book."
+            },
+            {
+                "question": "Is RSI considered a leading or lagging indicator?",
+                "options": [
+                    "Leading momentum oscillator",
+                    "Lagging trend indicator",
+                    "Lagging volume indicator",
+                    "Leading volatility band"
+                ],
+                "correctAnswer": "Leading momentum oscillator",
+                "explanation": "Unlike moving averages, RSI is a leading indicator that attempts to signal reversals before they fully materialize."
+            },
+            {
+                "question": "Between what values does the RSI oscillate?",
+                "options": [
+                    "0 and 100",
+                    "-100 and +100",
+                    "0 and 50",
+                    "-50 and +50"
+                ],
+                "correctAnswer": "0 and 100",
+                "explanation": "The formula normalizes the relative strength into an absolute percentage scale from 0 to 100."
+            },
+            {
+                "question": "What is the standard look-back period for RSI?",
+                "options": [
+                    "14",
+                    "20",
+                    "9",
+                    "26"
+                ],
+                "correctAnswer": "14",
+                "explanation": "By default, most charting software sets the RSI to measure the last 14 periods (e.g., 14 days)."
+            },
+            {
+                "question": "What RSI range is traditionally considered 'oversold'?",
+                "options": [
+                    "Between 0 and 30",
+                    "Between 70 and 100",
+                    "Exactly 50",
+                    "Between 40 and 60"
+                ],
+                "correctAnswer": "Between 0 and 30",
+                "explanation": "A reading below 30 suggests the asset has been aggressively sold and may be due for a bounce."
+            },
+            {
+                "question": "What RSI range is traditionally considered 'overbought'?",
+                "options": [
+                    "Between 70 and 100",
+                    "Between 0 and 30",
+                    "Exactly 50",
+                    "Between 40 and 60"
+                ],
+                "correctAnswer": "Between 70 and 100",
+                "explanation": "A reading above 70 suggests the asset has been aggressively bought and may be due for a correction."
+            },
+            {
+                "question": "What action should a trader consider if the RSI drops to 25?",
+                "options": [
+                    "Look for buying opportunities",
+                    "Look for shorting opportunities",
+                    "Sell all holdings immediately",
+                    "Wait for the RSI to hit 100"
+                ],
+                "correctAnswer": "Look for buying opportunities",
+                "explanation": "An RSI of 25 is in the oversold territory, indicating a potential upward reversal."
+            },
+            {
+                "question": "What action should a trader consider if the RSI rises to 85?",
+                "options": [
+                    "Look for selling or shorting opportunities",
+                    "Buy aggressively",
+                    "Hold long positions forever",
+                    "Ignore it because 85 is normal"
+                ],
+                "correctAnswer": "Look for selling or shorting opportunities",
+                "explanation": "An RSI of 85 is highly overbought, warning that the bullish momentum may be exhausted."
+            },
+            {
+                "question": "What does the 'RS' component in the RSI formula stand for?",
+                "options": [
+                    "Average Gain / Average Loss",
+                    "Total Gain + Total Loss",
+                    "Average Gain - Average Loss",
+                    "Moving Average / Price"
+                ],
+                "correctAnswer": "Average Gain / Average Loss",
+                "explanation": "RS is the ratio of the average up-day closes to the average down-day closes over the look-back period."
+            },
+            {
+                "question": "What can happen if the RSI value remains stuck in the overbought region for a prolonged period?",
+                "options": [
+                    "It indicates excess momentum; trend may actually continue",
+                    "It guarantees an immediate market crash",
+                    "The indicator will reset to 0 automatically",
+                    "It means volume has disappeared"
+                ],
+                "correctAnswer": "It indicates excess momentum; trend may actually continue",
+                "explanation": "During incredibly strong trends, RSI can stay overbought for a long time, signaling continuation rather than reversal."
+            },
+            {
+                "question": "Does RSI compare the strength of two different stocks?",
+                "options": [
+                    "No, it measures the internal strength of a single security",
+                    "Yes, it compares the stock to the broader index",
+                    "Yes, it compares two competing companies",
+                    "Yes, it compares stock price to volume"
+                ],
+                "correctAnswer": "No, it measures the internal strength of a single security",
+                "explanation": "Despite the word 'Relative', it actually compares the stock's recent gains to its own recent losses."
+            },
+            {
+                "question": "In which market condition does RSI generally give the strongest signals?",
+                "options": [
+                    "Sideways and non-trending ranges",
+                    "Extremely strong parabolic uptrends",
+                    "Extremely steep crashes",
+                    "Illiquid penny stocks"
+                ],
+                "correctAnswer": "Sideways and non-trending ranges",
+                "explanation": "As an oscillator, it excels at picking tops and bottoms when the market is chopping sideways."
+            },
+            {
+                "question": "Should RSI be used as a standalone indicator to execute trades?",
+                "options": [
+                    "No, it should be used alongside candlestick patterns and other tools",
+                    "Yes, it provides 100% accurate signals",
+                    "Yes, but only if the period is changed to 9",
+                    "No, it should only be used for mutual funds"
+                ],
+                "correctAnswer": "No, it should be used alongside candlestick patterns and other tools",
+                "explanation": "Indicators are best used to confirm other technical signals, like a candlestick reversal at support/resistance."
+            },
+            {
+                "question": "What is the mathematical formula for RSI?",
+                "options": [
+                    "100 - (100 / (1 + RS))",
+                    "100 + (100 / RS)",
+                    "RS / 100",
+                    "(Average Gain + Average Loss) / 100"
+                ],
+                "correctAnswer": "100 - (100 / (1 + RS))",
+                "explanation": "This formula translates the RS ratio into a bounded index oscillating precisely between 0 and 100."
+            }
+        ]
+    },
+    "VWAP": {
+        "imagePath": "/assets/images/VWAP.png",
+        "description": "Volume Weighted Average Price (VWAP) is an intraday trading indicator representing the average price a security traded at, weighted by volume. It helps traders evaluate the efficiency of their order execution and intraday trend direction.",
+        "sentiment": "Neutral",
+        "quizBank": [
+            {
+                "question": "What does VWAP stand for?",
+                "options": [
+                    "Volume Weighted Average Price",
+                    "Volatility Weighted Average Price",
+                    "Volume Weighted Absolute Price",
+                    "Variable Window Average Price"
+                ],
+                "correctAnswer": "Volume Weighted Average Price",
+                "explanation": "It calculates the average price of a stock based on both price and the volume traded."
+            },
+            {
+                "question": "What is the primary use timeframe for VWAP?",
+                "options": [
+                    "Intraday charts (e.g., minute charts)",
+                    "Weekly charts",
+                    "Monthly charts",
+                    "Yearly charts"
+                ],
+                "correctAnswer": "Intraday charts (e.g., minute charts)",
+                "explanation": "VWAP is strictly an intraday indicator and resets at the open of every new trading session."
+            },
+            {
+                "question": "What is 'Typical Price' in the context of calculating VWAP?",
+                "options": [
+                    "The average of High, Low, and Close",
+                    "The exact Closing price",
+                    "The average of Open and Close",
+                    "The highest price of the day"
+                ],
+                "correctAnswer": "The average of High, Low, and Close",
+                "explanation": "Typical Price is calculated as (High + Low + Close) / 3 for a given period."
+            },
+            {
+                "question": "How is 'Volume Price' (VP) calculated for VWAP?",
+                "options": [
+                    "Typical Price multiplied by Volume",
+                    "Close Price divided by Volume",
+                    "Volume multiplied by Open Price",
+                    "High Price plus Low Price"
+                ],
+                "correctAnswer": "Typical Price multiplied by Volume",
+                "explanation": "VP multiplies the typical average price of a candle by the volume executed during that candle."
+            },
+            {
+                "question": "How is the final VWAP number derived?",
+                "options": [
+                    "Total Cumulative VP divided by Total Cumulative Volume",
+                    "Total Volume divided by Typical Price",
+                    "Average Price multiplied by Total Volume",
+                    "Subtracting SMA from EMA"
+                ],
+                "correctAnswer": "Total Cumulative VP divided by Total Cumulative Volume",
+                "explanation": "Dividing the sum of all VP values by the sum of all volume gives the volume-weighted average."
+            },
+            {
+                "question": "What does it indicate if the current stock price is below the VWAP?",
+                "options": [
+                    "The intraday trend is considered down",
+                    "The intraday trend is considered up",
+                    "The stock is in a massive breakout",
+                    "The stock volume is zero"
+                ],
+                "correctAnswer": "The intraday trend is considered down",
+                "explanation": "Trading below the volume-weighted average implies sellers are in control for the day."
+            },
+            {
+                "question": "What does it indicate if the current stock price is above the VWAP?",
+                "options": [
+                    "The intraday trend is considered up",
+                    "The intraday trend is considered down",
+                    "The stock is crashing",
+                    "The market is completely flat"
+                ],
+                "correctAnswer": "The intraday trend is considered up",
+                "explanation": "Trading above the VWAP suggests buyers are in control, pushing prices higher than the average fill."
+            },
+            {
+                "question": "What happens to the VWAP indicator at 9:15 AM (market open)?",
+                "options": [
+                    "It often shows a jump compared to the previous day's close; this should be ignored",
+                    "It connects seamlessly to yesterday's line",
+                    "It perfectly predicts the day's high",
+                    "It crashes to zero"
+                ],
+                "correctAnswer": "It often shows a jump compared to the previous day's close; this should be ignored",
+                "explanation": "Because it resets daily, the starting point has no relation to the previous day's final VWAP, causing a visual jump."
+            },
+            {
+                "question": "Why do institutional buyers use VWAP?",
+                "options": [
+                    "To get a sense of order execution efficiency",
+                    "To predict multi-year stock market crashes",
+                    "To calculate annual dividend yields",
+                    "To find long-term resistance levels"
+                ],
+                "correctAnswer": "To get a sense of order execution efficiency",
+                "explanation": "Institutions compare their average fill price to the VWAP to see if they bought cheaper or more expensively than the market average."
+            },
+            {
+                "question": "If you intend to go long, what is considered an efficient fill regarding VWAP?",
+                "options": [
+                    "Buying at a price lower than the VWAP",
+                    "Buying at a price higher than the VWAP",
+                    "Buying exactly when VWAP hits 100",
+                    "Buying when VWAP is green"
+                ],
+                "correctAnswer": "Buying at a price lower than the VWAP",
+                "explanation": "Buying below the VWAP means you acquired the stock cheaper than the average participant did that day."
+            },
+            {
+                "question": "If you intend to go short, what is considered an efficient fill regarding VWAP?",
+                "options": [
+                    "Shorting at a price higher than the VWAP",
+                    "Shorting at a price lower than the VWAP",
+                    "Shorting exactly at the day's open",
+                    "Shorting when VWAP reaches 0"
+                ],
+                "correctAnswer": "Shorting at a price higher than the VWAP",
+                "explanation": "Shorting above the VWAP means you sold at a better (higher) price than the day's average."
+            },
+            {
+                "question": "Is VWAP a leading or lagging indicator?",
+                "options": [
+                    "Lagging indicator",
+                    "Leading indicator",
+                    "Predictive oscillator",
+                    "It leads only on hourly charts"
+                ],
+                "correctAnswer": "Lagging indicator",
+                "explanation": "Because it averages past price and volume data, it lags behind the current real-time market price."
+            },
+            {
+                "question": "What can you expect if VWAP lies horizontally in between the day's high and low?",
+                "options": [
+                    "The stock will likely remain volatile and range-bound",
+                    "The stock is guaranteed to hit the upper circuit",
+                    "The stock is guaranteed to hit the lower circuit",
+                    "The trend is aggressively up"
+                ],
+                "correctAnswer": "The stock will likely remain volatile and range-bound",
+                "explanation": "A flat VWAP in the middle of the range indicates balance, meaning price will chop sideways around it."
+            },
+            {
+                "question": "Which of the following is NOT required to compute VWAP?",
+                "options": [
+                    "Moving Average Convergence",
+                    "High Price",
+                    "Low Price",
+                    "Volume"
+                ],
+                "correctAnswer": "Moving Average Convergence",
+                "explanation": "VWAP only uses High, Low, Close, and Volume. It does not use MACD or EMA data."
+            },
+            {
+                "question": "Why is VWAP a 'dynamic' number?",
+                "options": [
+                    "It changes continually based on how trades flow in",
+                    "It changes based on foreign exchange rates",
+                    "It randomizes itself to trick traders",
+                    "It is based solely on moving average crossovers"
+                ],
+                "correctAnswer": "It changes continually based on how trades flow in",
+                "explanation": "Every new trade adds to the cumulative Volume Price and total Volume, shifting the VWAP constantly."
+            }
+        ]
+    }
+}
