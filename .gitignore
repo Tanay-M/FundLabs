@@ -10,4 +10,5 @@ node_modules/
 dist/
 .DS_Store
 .env
-frontend/.env
+frontend/.env.env
+node_modules/
