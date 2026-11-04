@@ -57,4 +57,7 @@ export const analyzeFund = async (messages = []) => {
     }
 };
 
+export const runBacktest = async (request) => (await api.post('/api/backtests', request)).data;
+export const previewRebalance = async (request) => (await api.post('/api/rebalance', request)).data;
+
 export default api;

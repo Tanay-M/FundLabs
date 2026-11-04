@@ -20,17 +20,20 @@ export default function Navbar() {
         </Link>
         
         {/* CENTER LINKS */}
-        <div className="hidden md:flex items-center space-x-8 text-sm font-medium">
+        <div className="flex items-center gap-3 md:gap-8 text-sm font-medium">
           <Link
             to="/dashboard"
-            className="relative font-sans text-white hover:text-[var(--gold)] transition-colors duration-300 py-2 group"
+            className="hidden md:block relative font-sans text-white hover:text-[var(--gold)] transition-colors duration-300 py-2 group"
           >
             Dashboard
             <span className={`absolute left-0 bottom-0 w-full h-[2px] bg-[var(--gold)] transform origin-left transition-transform duration-300 ${isActive('/dashboard') ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}></span>
           </Link>
+          <Link to="/portfolio-lab" className={isActive('/portfolio-lab') ? 'text-[var(--gold)]' : 'text-white hover:text-[var(--gold)]'}>
+            Portfolio Lab
+          </Link>
           <Link
             to="/quiz"
-            className="relative font-sans text-white hover:text-[var(--gold)] transition-colors duration-300 py-2 group"
+            className="hidden md:block relative font-sans text-white hover:text-[var(--gold)] transition-colors duration-300 py-2 group"
           >
             Quiz
             <span className={`absolute left-0 bottom-0 w-full h-[2px] bg-[var(--gold)] transform origin-left transition-transform duration-300 ${isActive('/quiz') ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}></span>

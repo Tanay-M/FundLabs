@@ -8,6 +8,7 @@ from google.auth.transport import requests
 import os
 import google.generativeai as genai
 from dotenv import load_dotenv
+from backtest_api import router as portfolio_router
 
 # Load the environment variables
 load_dotenv()
@@ -16,6 +17,7 @@ genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
 # Initialize FastAPI app
 app = FastAPI(title="Mutual Fund Analysis API")
+app.include_router(portfolio_router)
 
 # Setup CORS
 app.add_middleware(
