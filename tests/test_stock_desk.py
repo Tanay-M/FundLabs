@@ -1,5 +1,7 @@
 from datetime import date, datetime, timezone
 from decimal import Decimal
+import gzip
+import json
 import unittest
 
 from fastapi import FastAPI
@@ -62,6 +64,44 @@ class PurchaseAnalysisTests(unittest.TestCase):
 
 
 class MarketCacheTests(unittest.TestCase):
+    def test_directory_resolves_listings_when_yahoo_search_is_unavailable(self):
+        def upstream(request):
+            for exchange in ('NSE', 'BSE'):
+                if request.url.path.endswith(f'/{exchange}.json.gz'):
+                    rows = [{
+                        'segment': f'{exchange}_EQ', 'isin': 'INE976I01016', 'trading_symbol': 'TATACAP',
+                        'exchange_token': '544574', 'name': 'Tata Capital Limited',
+                    }, {'segment': f'{exchange}_EQ', 'isin': 'INF123A01234', 'trading_symbol': 'TATAETF'}]
+                    return httpx.Response(200, content=gzip.compress(json.dumps(rows).encode()))
+            return httpx.Response(503)
+
+        provider = PublicMarketData(transport=httpx.MockTransport(upstream))
+        self.addCleanup(provider.client.close)
+        for query in ('Tata Capital', 'INE976I01016'):
+            self.assertEqual({row['symbol'] for row in provider.search(query)}, {'TATACAP.NS', 'TATACAP.BO'})
+        self.assertEqual([row['symbol'] for row in provider.search('544574')], ['TATACAP.BO'])
+        self.assertEqual([row['symbol'] for row in provider.search('TATACAP.NS')], ['TATACAP.NS'])
+        self.assertEqual(provider.search('TATAETF'), [])
+
+    def test_automatic_peers_exclude_other_industries_and_duplicate_listings(self):
+        def upstream(request):
+            if request.url.path.endswith('.json.gz'):
+                return httpx.Response(503)
+            if 'recommendationsbysymbol' in request.url.path:
+                symbols = ['TEST.BO', 'OTHER.NS', 'PEER.NS', 'PEER.BO']
+                return httpx.Response(200, json={'finance': {'result': [
+                    {'recommendedSymbols': [{'symbol': symbol} for symbol in symbols]},
+                ]}})
+            symbol = request.url.params['q']
+            return httpx.Response(200, json={'quotes': [{
+                'symbol': symbol, 'quoteType': 'EQUITY', 'longname': symbol[:-3],
+                'industry': 'Software' if symbol == 'OTHER.NS' else 'Banks',
+            }]})
+
+        provider = PublicMarketData(transport=httpx.MockTransport(upstream))
+        self.addCleanup(provider.client.close)
+        self.assertEqual([row['symbol'] for row in provider.peer_candidates('TEST.NS', 'TEST')], ['PEER.NS'])
+
     def test_news_feed_orders_dated_headlines_and_ignores_unexpected_links(self):
         rss = b"""<rss><channel>
           <item><title>Older</title><link>https://news.google.com/rss/articles/old</link>
@@ -147,6 +187,8 @@ class StockApiTests(unittest.TestCase):
                 }
             def quarters(self, symbol):
                 raise MarketDataUnavailable('No quarterly figures')
+            def peer_candidates(self, symbol, company):
+                return [{'symbol': 'PEER.NS'}]
             def news(self, symbol):
                 return {'items': [], 'stale': False, 'fetched_at': self.clock()}
         app = FastAPI()
@@ -166,6 +208,22 @@ class StockApiTests(unittest.TestCase):
         self.assertEqual(result['current_pnl'], 18)
         self.assertEqual(result['quarters']['items'], [])
         self.assertEqual(len(result['warnings']), 1)
+        self.assertIn('PEER.NS', result['peer_comparison']['returns'])
+
+    def test_omitting_date_values_current_shares_without_inventing_a_purchase_date(self):
+        response = self.client.post('/api/stocks/analyze', json={
+            'symbol': 'TEST.BO', 'buy_price': 30, 'quantity': 3,
+        })
+        self.assertEqual(response.status_code, 200, response.text)
+        result = response.json()
+        position = result['position']
+        self.assertIsNone(position['buy_date'])
+        self.assertIsNone(position['peak'])
+        self.assertEqual(position['curve'], [])
+        self.assertEqual(position['current_shares'], 3)
+        self.assertEqual(position['ending_value'], 105)
+        self.assertEqual(result['current_pnl'], 18)
+        self.assertEqual(result['peer_comparison']['from'], '2024-01-08')
 
     def test_future_purchase_and_unbounded_peer_lists_are_rejected(self):
         payload = {'symbol': 'TEST.NS', 'buy_date': '2025-01-08', 'buy_price': 30}

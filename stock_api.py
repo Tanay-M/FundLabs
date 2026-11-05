@@ -12,9 +12,10 @@ from pydantic import BaseModel, Field, model_validator
 from backtesting import money
 from market_data import IST, MarketDataUnavailable, PublicMarketData
 from stock_analysis import analyze_purchase, compare_peers
+from stock_directory import SYMBOL_PATTERN
 
 router = APIRouter(prefix='/api/stocks', tags=['Stock desk'])
-StockSymbol = Annotated[str, Field(pattern=r'^[A-Z0-9][A-Z0-9&_.-]{0,25}\.(NS|BO)$')]
+StockSymbol = Annotated[str, Field(pattern=SYMBOL_PATTERN)]
 ISSUER_LINKS = {
     'TATACAP.NS': 'https://www.tatacapital.com/about-us/investor-information-and-financials.html',
     'TATACAP.BO': 'https://www.tatacapital.com/about-us/investor-information-and-financials.html',
@@ -28,14 +29,14 @@ def get_market_data():
 
 class StockPurchase(BaseModel):
     symbol: StockSymbol
-    buy_date: date
+    buy_date: date | None = None
     buy_price: Decimal = Field(gt=0, le=10_000_000, decimal_places=2)
     quantity: int = Field(default=1, ge=1, le=1_000_000)
-    peers: list[StockSymbol] = Field(default_factory=list, max_length=3)
+    peers: list[StockSymbol] | None = Field(default=None, max_length=3)
 
     @model_validator(mode='after')
     def distinct_peers(self):
-        if self.symbol in self.peers or len(set(self.peers)) != len(self.peers):
+        if self.peers and (self.symbol in self.peers or len(set(self.peers)) != len(self.peers)):
             raise ValueError('Select distinct peers that differ from the purchased stock.')
         return self
 
@@ -51,26 +52,47 @@ def search_stocks(q: str = Query(min_length=2, max_length=80), provider=Depends(
 @router.post('/analyze')
 def analyze_stock(payload: StockPurchase, provider=Depends(get_market_data)):
     today = datetime.fromtimestamp(provider.clock(), IST).date()
-    if not today - timedelta(days=20 * 366) <= payload.buy_date <= today:
+    buy_date = payload.buy_date
+    if buy_date and not today - timedelta(days=20 * 366) <= buy_date <= today:
         raise HTTPException(status_code=422, detail='Use a purchase date within the past 20 years.')
-    # Also fetch enough sessions for the 50/200-day moving averages.
-    start = min(payload.buy_date - timedelta(days=10), today - timedelta(days=450))
+    comparison_start = buy_date or today - timedelta(days=365)
+    start = min(comparison_start - timedelta(days=10), today - timedelta(days=450))
     try:
         stock = provider.history(payload.symbol, start)
         quote_date = (datetime.fromtimestamp(stock['quote_time'], IST).date()
                       if stock['quote_time'] else None)
-        position = analyze_purchase(stock['bars'], stock['splits'], payload.symbol,
-                                    payload.buy_date, payload.buy_price, payload.quantity,
-                                    allow_no_close=payload.buy_date == today == quote_date)
+        if buy_date:
+            position = analyze_purchase(stock['bars'], stock['splits'], payload.symbol,
+                                        buy_date, payload.buy_price, payload.quantity,
+                                        allow_no_close=buy_date == today == quote_date)
+        else:
+            # With no purchase date the entered quantity and price are on today's share basis.
+            position = analyze_purchase([], [], payload.symbol, today, payload.buy_price,
+                                        payload.quantity, allow_no_close=True)
+            position['buy_date'] = None
+            if stock['bars']:
+                close = stock['bars'][-1]
+                position['as_of'] = close['date']
+                position['ending_value'] = money(Decimal(str(close['close'])) * payload.quantity)
+                position['pnl'] = position['ending_value'] - position['invested']
+                position['return_pct'] = money(position['pnl'] / position['invested'] * 100)
     except MarketDataUnavailable as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+        raise HTTPException(status_code=503, detail=f'The free price feed could not provide data for {payload.symbol}. Try the other exchange listing if available.') from exc
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     warnings = []
     peers = []
-    for symbol in payload.peers:
+    candidates = payload.peers
+    if candidates is None:
         try:
-            peers.append(provider.history(symbol, start))
+            candidates = [row['symbol'] for row in provider.peer_candidates(payload.symbol, stock['name'])]
+        except MarketDataUnavailable:
+            candidates = []
+    for symbol in candidates:
+        try:
+            peer = provider.history(symbol, start)
+            if compare_peers(stock, [*peers, peer], comparison_start):
+                peers.append(peer)
         except (MarketDataUnavailable, ValueError):
             warnings.append(f'Price history for peer {symbol} is unavailable.')
     try:
@@ -100,7 +122,7 @@ def analyze_stock(payload: StockPurchase, provider=Depends(get_market_data)):
         'price_metrics': {key: stock[key] for key in (
             'fifty_two_week_high', 'fifty_two_week_low', 'volume', 'sma50', 'sma200',
         )},
-        'peer_comparison': compare_peers(stock, peers, payload.buy_date) if peers else None,
+        'peer_comparison': compare_peers(stock, peers, comparison_start) if peers else None,
         'quarters': quarters, 'news': news, 'warnings': warnings,
         'source': {'name': 'Yahoo Finance, personal-use unofficial endpoint',
                    'url': stock['source_url'], 'fetched_at': stock['fetched_at'],

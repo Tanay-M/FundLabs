@@ -14,7 +14,7 @@ The project adopts the public workflow of company lookup, position analysis, pee
 
 Yahoo chart, search, and financial time-series endpoints returned data for TATACAP.NS in an account-free smoke check. These endpoints are unofficial and have no availability guarantee. Yahoo data is intended for personal use; public access does not grant unrestricted redistribution. The yfinance project's own documentation explains that boundary. https://ranaroussi.github.io/yfinance/
 
-Upstox documents free read-only analytics access and historical candles, but it requires account credentials. The user selected the account-free approach. https://upstox.com/developer/api-documentation/analytics-token/
+Upstox publishes downloadable NSE and BSE instrument files that work without credentials. Stock Desk indexes ordinary equity listings from these files for discovery. The instrument directory identifies a listing, and Yahoo Finance supplies its prices and financials when available. https://upstox.com/developer/api-documentation/instruments/
 
 Alpha Vantage's standard free limit is 25 daily calls. Its documentation lists additional endpoint entitlements, so a free key does not imply every data category is free. https://www.alphavantage.co/support/
 
@@ -22,17 +22,17 @@ Tata Capital publishes financial reports, investor presentations, and earnings-c
 
 ## Implemented stock workflow
 
-Search a company name and explicitly select its NSE or BSE symbol. Enter the original buy price, purchase date, and quantity. The latest reported quote, its timestamp, and the fetch timestamp are shown separately from complete daily closing history.
+Search by company name, trading symbol, BSE scrip code, or ISIN. Select the NSE or BSE listing, then enter a buy price and quantity. Type an optional purchase date in YYYY-MM-DD format or pick it on the calendar. A dated purchase enables historical position metrics and split adjustment. A blank date values the entered current shares at the latest available price using the entered cost per share. The latest reported quote and its timestamp are shown separately from daily closes.
 
 Position analysis uses the entered cost basis, not a hypothetical first-open fill. It reports latest quote P/L, best and worst daily closing P/L, the best observed closing exit, maximum position drawdown, and daily-return volatility. The best observed exit is hindsight over the available history. It does not identify a future optimal selling date.
 
 Yahoo historical closes are split-normalized. The position calculation uses equivalent current shares to avoid applying splits twice. Same-day purchase quantities are treated as already reflecting that day's corporate action. Fractional shares from reverse splits require cash-in-lieu accounting and are rejected. The view excludes dividends, fees, taxes, and intraday extremes.
 
-Optional peer symbols compare price returns over the same overlapping dates. This uses the market close at the common starting date rather than the entered purchase cost, so peer return and personal position return can differ.
+Automatic peers come from Yahoo related-stock suggestions filtered by matching industry. Duplicate listings are removed. Each comparison uses the same overlapping closing sessions, starting from the purchase date or within the past year when the date is blank. A comparison can be unavailable if industry metadata, suggestions, or overlapping prices are missing.
 
 Available quarterly revenue, net income, and diluted EPS are displayed with quarter-end dates. The short financial summary is assembled directly from those figures. Provider-normalized line items can differ from an issuer's presentation, especially for financial companies. Official company-report links are included for Tata Capital. Recent headlines link to publishers through a Google News RSS search for the company name. Missing fields and missing headlines are shown explicitly.
 
-Search and prices use a bounded 64-entry cache, with a 15-minute TTL. Quarterly figures have a one-day TTL. A network failure can return the previous cached response, retaining its timestamp and marking it stale. A fresh process has no cached fallback. No purchase prices or quantities are sent to the market-data provider.
+Yahoo search and prices use a bounded 64-entry cache with a 15-minute TTL. Quarterly figures, peer suggestions, and the NSE/BSE directory each refresh after one day. A network failure can return a cached response. Cached prices and financials retain their original timestamp. A fresh process has no cached fallback. Purchase prices and quantities stay within FundLabs.
 
 Market cap, valuation ratios, sector-specific KPIs, complete news coverage, and official-report RAG summaries are future extensions. Free feeds cannot be assumed to provide complete comparable fields for every Indian company. Public deployment needs data-use rights distinct from local personal use.
 

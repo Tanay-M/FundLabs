@@ -6,6 +6,7 @@ from email.utils import parsedate_to_datetime
 from hashlib import sha256
 import json
 import math
+import re
 from threading import Lock
 import time
 from urllib.parse import quote, urlparse
@@ -13,6 +14,8 @@ from xml.etree import ElementTree
 from zoneinfo import ZoneInfo
 
 import httpx
+
+from stock_directory import StockDirectory, SYMBOL_PATTERN, search_key
 
 IST = ZoneInfo('Asia/Kolkata')
 FINANCIAL_FIELDS = ('quarterlyTotalRevenue', 'quarterlyNetIncome', 'quarterlyDilutedEPS')
@@ -32,6 +35,7 @@ class PublicMarketData:
         )
         self.cache = OrderedDict()
         self.lock = Lock()
+        self.directory = StockDirectory(self.client)
 
     def fetch(self, path, params, ttl=900, logical_key=None, validate=None, rss=False):
         origin = 'https://news.google.com' if rss else 'https://query1.finance.yahoo.com'
@@ -64,13 +68,74 @@ class PublicMarketData:
         return dict(value, stale=False)
 
     def search(self, query):
+        try:
+            quotes = self._search_quotes(query)
+        except MarketDataUnavailable:
+            quotes = []
+        listings = self.directory.search(query)
+        results = {row['symbol']: row for row in listings}
+        suffix = query.strip().upper()[-3:]
+        for row in quotes:
+            symbol = row['symbol']
+            if suffix in {'.NS', '.BO'} and not symbol.endswith(suffix):
+                continue
+            results[symbol] = {**results.get(symbol, {}), **{key: value for key, value in row.items() if value}}
+        return list(results.values())[:12]
+
+    def _search_quotes(self, query):
         fetched = self.fetch('/v1/finance/search', {'q': query, 'quotesCount': 8, 'newsCount': 0})
         return [
             {'symbol': item['symbol'], 'name': item.get('longname') or item.get('shortname'),
-             'exchange': item.get('exchDisp'), 'industry': item.get('industry')}
+             'exchange': 'NSE' if item['symbol'].endswith('.NS') else 'BSE', 'industry': item.get('industry')}
             for item in fetched['payload'].get('quotes') or []
-            if item.get('quoteType') == 'EQUITY' and item.get('symbol', '').endswith(('.NS', '.BO'))
+            if item.get('quoteType') == 'EQUITY' and re.fullmatch(SYMBOL_PATTERN, item.get('symbol') or '')
         ][:8]
+
+    def peer_candidates(self, symbol, company):
+        listings = self.directory.search(symbol)
+        isin = next((row['isin'] for row in listings if row['symbol'] == symbol), None)
+        aliases = self.directory.search(isin) if isin else []
+        own_symbols = {symbol, *(row['symbol'] for row in aliases)}
+        own_symbols.update({symbol[:-3] + '.NS', symbol[:-3] + '.BO'})
+        profile = self._search_quotes(symbol)
+        industry = next((row['industry'] for row in profile
+                         if row['symbol'] == symbol and row['industry']), None)
+        if not industry:
+            profile = self._search_quotes(company)
+            industry = next((row['industry'] for row in profile
+                             if row['symbol'] in own_symbols and row['industry']), None)
+        if not industry:
+            return []
+
+        suggestions = {}
+        seen_companies = {search_key(company)}
+        for source in dict.fromkeys([symbol, *(row['symbol'] for row in aliases)]):
+            try:
+                fetched = self.fetch('/v6/finance/recommendationsbysymbol/' + quote(source, safe=''), {}, ttl=86400)
+            except MarketDataUnavailable:
+                continue
+            records = (fetched['payload'].get('finance') or {}).get('result') or []
+            for record in records:
+                for item in record.get('recommendedSymbols') or []:
+                    candidate = item.get('symbol') or ''
+                    if candidate not in own_symbols and re.fullmatch(SYMBOL_PATTERN, candidate):
+                        suggestions.setdefault(candidate[:-3], candidate)
+        peers = []
+        for candidate in list(suggestions.values())[:10]:
+            try:
+                profile = next((row for row in self._search_quotes(candidate) if row['symbol'] == candidate), None)
+            except MarketDataUnavailable:
+                continue
+            if not profile or profile['industry'] != industry or not profile['name']:
+                continue
+            name = search_key(profile['name'])
+            if name in seen_companies:
+                continue
+            seen_companies.add(name)
+            peers.append(profile)
+            if len(peers) == 3:
+                break
+        return peers
 
     def history(self, symbol, start):
         now = self.clock()
