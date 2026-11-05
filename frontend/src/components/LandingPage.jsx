@@ -2,7 +2,7 @@ import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
-import { BarChart3, GraduationCap, Sparkles, TrendingUp } from "lucide-react";
+import { BarChart3, Sparkles, TrendingUp } from "lucide-react";
 import { GoogleLogin } from '@react-oauth/google';
 import { useAuth } from '../context/AuthContext';
 import { verifyGoogleToken } from '../api';
@@ -17,11 +17,11 @@ const features = [
     available: true,
   },
   {
-    title: "Learn & Quiz",
-    description: "Test your understanding of advanced investing concepts",
-    icon: GraduationCap,
-    action: "Start Quiz",
-    href: "/quiz",
+    title: "Portfolio Lab",
+    description: "Backtest investments, inspect historical risk, and preview a portfolio rebalance",
+    icon: TrendingUp,
+    action: "Open Portfolio Lab",
+    href: "/portfolio-lab",
     available: true,
   },
   {
@@ -33,12 +33,12 @@ const features = [
     available: true,
   },
   {
-    title: "Market Overview",
-    description: "Quick snapshot of current market trends and macros",
+    title: "Stock Desk",
+    description: "Track a recorded purchase, compare peer returns, and inspect quarterly figures",
     icon: TrendingUp,
-    action: "Coming Soon",
-    href: "#",
-    available: false,
+    action: "Analyze a stock",
+    href: "/stocks",
+    available: true,
   },
 ];
 

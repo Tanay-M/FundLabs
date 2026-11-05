@@ -6,7 +6,6 @@ import { TrendingUp, User } from "lucide-react"
 
 const navItems = [
   { name: "Dashboard", href: "#", active: true },
-  { name: "Quiz", href: "#", active: false },
   { name: "Compare", href: "#", active: false },
 ]
 

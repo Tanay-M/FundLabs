@@ -31,13 +31,7 @@ export default function Navbar() {
           <Link to="/portfolio-lab" className={isActive('/portfolio-lab') ? 'text-[var(--gold)]' : 'text-white hover:text-[var(--gold)]'}>
             Portfolio Lab
           </Link>
-          <Link
-            to="/quiz"
-            className="hidden md:block relative font-sans text-white hover:text-[var(--gold)] transition-colors duration-300 py-2 group"
-          >
-            Quiz
-            <span className={`absolute left-0 bottom-0 w-full h-[2px] bg-[var(--gold)] transform origin-left transition-transform duration-300 ${isActive('/quiz') ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}></span>
-          </Link>
+          <Link to="/stocks" className={isActive('/stocks') ? 'text-[var(--gold)]' : 'text-white hover:text-[var(--gold)]'}>Stock Desk</Link>
         </div>
         
         {/* RIGHT ACTION */}

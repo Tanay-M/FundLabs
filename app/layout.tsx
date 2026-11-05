@@ -8,7 +8,7 @@ const _geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   title: 'FundLabs - Analyze. Learn. Grow.',
-  description: 'Analyze and compare mutual funds. Learn investing through quizzes.',
+  description: 'Analyze mutual funds and explore investment performance.',
   generator: 'v0.app',
   icons: {
     icon: [

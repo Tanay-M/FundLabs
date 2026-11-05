@@ -9,6 +9,7 @@ import os
 import google.generativeai as genai
 from dotenv import load_dotenv
 from backtest_api import router as portfolio_router
+from stock_api import router as stock_router
 from api_observability import install_observability
 from portfolio_services import get_services
 import logging
@@ -21,6 +22,7 @@ genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 # Initialize FastAPI app
 app = FastAPI(title="Mutual Fund Analysis API")
 app.include_router(portfolio_router)
+app.include_router(stock_router)
 install_observability(app)
 logging.basicConfig(level=logging.INFO, format='%(message)s')
 logging.getLogger('azure').setLevel(logging.WARNING)

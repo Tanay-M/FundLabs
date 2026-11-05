@@ -92,5 +92,7 @@ export const listSavedRuns = async (cursor = null) => {
 export const getSavedRun = async (id) => (await portfolioApi.get(`/api/runs/${id}`)).data;
 export const replaySavedRun = async (id) => (await portfolioApi.post(`/api/runs/${id}/replay`)).data;
 export const explainSavedRun = async (id, question) => (await portfolioApi.post(`/api/runs/${id}/explanation`, { question })).data;
+export const searchStocks = async (query) => (await api.get('/api/stocks/search', { params: { q: query } })).data;
+export const analyzeStock = async (request) => (await api.post('/api/stocks/analyze', request)).data;
 
 export default api;

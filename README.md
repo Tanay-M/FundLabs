@@ -1,6 +1,8 @@
 # RollingReturns / FundLabs
 
-Compare Indian mutual funds and run daily stock or ETF simulations. **Portfolio Lab** adds a what-if calculator, configurable backtests, and a target-weight rebalancer to the existing fund dashboard.
+Compare Indian mutual funds, track a recorded stock purchase, and run daily stock or ETF simulations. **Stock Desk** provides company lookup, historical position P/L, peer price comparisons, and available quarterly figures without a broker login. **Portfolio Lab** provides configurable backtests and target-weight rebalancing.
+
+See [data sources and a worked demo](docs/STOCK_DATA_AND_DEMO.md). Stock Desk uses public Yahoo endpoints for local personal research. Each result shows the source and timestamps, and marks missing or stale data.
 
 ## Run locally
 

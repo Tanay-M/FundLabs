@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { BarChart3, GraduationCap, Sparkles, TrendingUp } from "lucide-react"
+import { BarChart3, Sparkles, TrendingUp } from "lucide-react"
 
 const features = [
   {
@@ -10,14 +10,6 @@ const features = [
     icon: BarChart3,
     action: "Start Analysis",
     href: "/dashboard",
-    available: true,
-  },
-  {
-    title: "Learn & Quiz",
-    description: "Test your understanding of investing concepts",
-    icon: GraduationCap,
-    action: "Start Quiz",
-    href: "/quiz",
     available: true,
   },
   {
@@ -107,7 +99,7 @@ export default function LandingPage() {
 
             {/* Description */}
             <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-              Analyze and compare mutual funds. Learn investing through quizzes.
+              Analyze mutual funds and explore investment performance.
             </p>
           </div>
 
