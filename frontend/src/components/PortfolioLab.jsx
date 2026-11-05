@@ -267,7 +267,7 @@ function RunExplanation({ runId }) {
     {error && <p role="alert" className="text-red-300">{error}</p>}
     {response && <div className="grid gap-3">
       {response.answer ? <p className="whitespace-pre-wrap">{response.answer}</p> : <p className="text-amber-300">{response.reason}</p>}
-      <p className="text-sm text-white/60">{response.retrieval_method} retrieval · {response.mode === 'generated' ? 'Generated locally; verify against the sources' : 'Retrieved evidence'}</p>
+      <p className="text-sm text-white/60">{response.retrieval_method} retrieval · {response.mode === 'verified_quotes' ? 'Evidence quotes selected locally and verified against sources' : 'Retrieved evidence'}</p>
       {response.sources.map(source => <details key={source.id} className="rounded border border-white/10 p-3">
         <summary className="cursor-pointer">[{source.id}] {source.title}</summary>
         <p className="mt-2 whitespace-pre-wrap break-words text-sm text-white/80">{source.text}</p>

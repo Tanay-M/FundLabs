@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from threading import Event
 import httpx
+import json
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -167,13 +168,21 @@ class SnapshotWorkflowTests(unittest.TestCase):
         self.assertEqual(response.json()['snapshot_id'], old['snapshot_id'])
         self.assertEqual(response.json()['result']['ending_value'], 120)
 
-    def test_generation_accepts_known_citations_and_rejects_invented_ones(self):
+    def test_generation_accepts_exact_quotes_and_rejects_changed_facts(self):
         saved = self.client.post('/api/backtests', json=SCENARIO | {'csv_text': FIRST, 'save_run': True}).json()
         real_client = httpx.Client
+        source_quote = 'The simulator holds whole shares.'
+        run_quote = 'Uninvested ending cash in INR: 0.'
+        valid_quotes = json.dumps([{'source_id': 'rules.rounding', 'quote': source_quote},
+                                   {'source_id': 'run.summary', 'quote': run_quote}])
         for answer, expected in (
-            ('Whole shares can leave cash [rules.rounding]. The values are recorded [run.summary].', 'generated'),
-            ('You will double your money [made-up].', 'sources_only'),
-            ('The remaining cash is $500,000.20 [run.summary].', 'sources_only'),
+            (valid_quotes, 'verified_quotes'),
+            ('```json\n' + valid_quotes + '\n```', 'verified_quotes'),
+            (None, 'sources_only'),
+            (json.dumps([{'source_id': 'made-up', 'quote': source_quote},
+                         {'source_id': 'run.summary', 'quote': run_quote}]), 'verified_quotes'),
+            (json.dumps([{'source_id': 'rules.rounding', 'quote': source_quote},
+                         {'source_id': 'run.summary', 'quote': 'Uninvested ending cash in INR: 500000.'}]), 'sources_only'),
         ):
             transport = httpx.MockTransport(lambda request: httpx.Response(200, json={
                 'choices': [{'message': {'content': answer}}],
@@ -186,6 +195,7 @@ class SnapshotWorkflowTests(unittest.TestCase):
                                                json={'question': 'Why do whole shares leave cash?'})
             self.assertEqual(response.status_code, 200, response.text)
             self.assertEqual(response.json()['mode'], expected)
+            self.assertNotIn('[made-up]', response.json()['answer'] or '')
 
     def test_concurrent_refreshes_leave_the_newest_usable_snapshot(self):
         self.repository.publish('market', FIRST)

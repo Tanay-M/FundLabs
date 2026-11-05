@@ -13,7 +13,7 @@ from retrieval import RuleSearch
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['embeddings', 'models', 'download', 'serve'])
-    parser.add_argument('--model', default='phi-4-mini')
+    parser.add_argument('--model', default='qwen2.5-1.5b')
     options = parser.parse_args()
     root = Path(os.getenv('FUNDLABS_DATA_DIR', Path(__file__).resolve().parents[1] / '.local')).resolve()
     root.mkdir(parents=True, exist_ok=True)

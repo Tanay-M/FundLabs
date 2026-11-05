@@ -44,7 +44,7 @@ The downloadable result includes run settings, the engine version, the SHA-256 o
 
 Use **Market datasets** to publish or reopen a complete CSV by name, then select the dataset in the backtest form. Invalid imports preserve the previous valid snapshot. Each run pins one immutable dataset version, even during a refresh. Duplicate imports reuse the content hash, and conditional updates prevent older publications from overwriting newer ones.
 
-Open a result and use **Explain this run** to retrieve calculation rules, run values, and trade records. Optional local embeddings and Microsoft Foundry Local add generated explanations with evidence citations. The app shows retrieved evidence if generation is unavailable or its citations are invalid.
+Open a result and use **Explain this run** to retrieve calculation rules, run values, and trade records. Optional local embeddings and Microsoft Foundry Local select an explanation from exact evidence quotes. The API verifies each quote against its cited source. If local selection is unavailable or fails verification, the app shows retrieved evidence.
 
 See [local storage, model setup, and verification](docs/LOCAL_SETUP.md) for Azurite, local model downloads, ownership checks, and performance measurements. All downloads and generated data belong outside OneDrive.
 

@@ -39,8 +39,8 @@ Keyword retrieval works with base dependencies. For embeddings and generation, e
 ```powershell
 .\.venv\Scripts\python -m pip install -r requirements-local-ai.txt
 .\.venv\Scripts\python tools/local_ai.py embeddings
-.\.venv\Scripts\python tools/local_ai.py download --model phi-4-mini
-.\.venv\Scripts\python tools/local_ai.py serve --model phi-4-mini
+.\.venv\Scripts\python tools/local_ai.py download --model qwen2.5-1.5b
+.\.venv\Scripts\python tools/local_ai.py serve --model qwen2.5-1.5b
 ```
 
 Use the URL and exact model ID printed by the service in the API terminal:
@@ -54,7 +54,7 @@ $env:RAG_RETRIEVAL='embeddings'
 
 Embeddings use FastEmbed with BGE Small. Queries combine cosine-similarity and keyword ranks over a small exact vector index. Regenerate the index if rules or the embedding model change. A missing or unusable local index falls back to keyword retrieval with an explicit label. Generation uses Microsoft Foundry Local. All model files stay under `.local/models`; web requests never initiate model downloads.
 
-Only loopback model URLs are accepted. Generation has a timeout, an output-token limit, and one inference slot. Missing or invented citation IDs and unsupported numbers or currency produce the source-evidence fallback. These checks validate references and numeric literals, so users still need to check whether cited text supports an answer. Without a configured model, the UI explicitly labels retrieved evidence.
+Only loopback model URLs are accepted. Generation has a timeout, an output-token limit, and one inference slot. To fit an 8 GB laptop, this implementation uses constrained extractive RAG. The local model selects relevant quotes from calculation rules and recorded run facts. The API matches every quote to the original evidence and derives its citation from that match. Unmatched, ambiguous, or altered quotes fall back to the retrieved evidence. Relevance still needs evaluation, even when a quote is accurate. Without a configured model, the UI explicitly labels retrieved evidence.
 
 ## Tests and measurements
 
