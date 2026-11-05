@@ -19,6 +19,8 @@ from stock_directory import StockDirectory, SYMBOL_PATTERN, search_key
 
 IST = ZoneInfo('Asia/Kolkata')
 FINANCIAL_FIELDS = ('quarterlyTotalRevenue', 'quarterlyNetIncome', 'quarterlyDilutedEPS')
+SUMMARY_MODULES = 'assetProfile,summaryDetail,defaultKeyStatistics,financialData,recommendationTrend,upgradeDowngradeHistory'
+RATINGS = ('strongBuy', 'buy', 'hold', 'sell', 'strongSell')
 
 
 class MarketDataUnavailable(RuntimeError):
@@ -29,15 +31,18 @@ class PublicMarketData:
     def __init__(self, transport=None, clock=time.time):
         self.clock = clock
         self.client = httpx.Client(
-            headers={'User-Agent': 'FundLabs personal research'},
+            headers={'User-Agent': 'Mozilla/5.0 FundLabs personal research'},
             timeout=httpx.Timeout(12, connect=3), trust_env=False, transport=transport,
             limits=httpx.Limits(max_connections=4, max_keepalive_connections=4),
         )
         self.cache = OrderedDict()
         self.lock = Lock()
         self.directory = StockDirectory(self.client)
+        self.summary_lock = Lock()
+        self.crumb = None
+        self.summary_retry_at = 0
 
-    def fetch(self, path, params, ttl=900, logical_key=None, validate=None, rss=False):
+    def fetch(self, path, params, ttl=900, logical_key=None, validate=None, rss=False, summary=False):
         origin = 'https://news.google.com' if rss else 'https://query1.finance.yahoo.com'
         key = logical_key or (origin + path, tuple(sorted(params.items())))
         now = self.clock()
@@ -48,7 +53,7 @@ class PublicMarketData:
                 if now - cached['fetched_at'] <= ttl:
                     return dict(cached, stale=False)
         try:
-            response = self.client.get(origin + path, params=params)
+            response = self._summary_request(origin + path, params) if summary else self.client.get(origin + path, params=params)
             response.raise_for_status()
             payload = self._rss_payload(response.content) if rss else response.json()
             if not isinstance(payload, dict):
@@ -66,6 +71,46 @@ class PublicMarketData:
             if len(self.cache) > 64:
                 self.cache.popitem(last=False)
         return dict(value, stale=False)
+
+    def _summary_request(self, url, params):
+        def get_crumb(previous=None):
+            with self.summary_lock:
+                if self.crumb and self.crumb != previous:
+                    return self.crumb
+                if self.clock() < self.summary_retry_at:
+                    raise ValueError('Market-data session refresh is cooling down.')
+                # Yahoo sets the anonymous session cookie even though this URL returns 404.
+                try:
+                    self.client.get('https://fc.yahoo.com')
+                    response = self.client.get('https://query1.finance.yahoo.com/v1/test/getcrumb')
+                    response.raise_for_status()
+                except httpx.HTTPError:
+                    self.summary_retry_at = self.clock() + 300
+                    raise
+                value = response.text.strip()
+                if not value or len(value) > 64 or not value.isascii() or any(c.isspace() for c in value):
+                    raise ValueError('Invalid market-data session.')
+                self.crumb = value
+                return value
+
+        crumb = get_crumb()
+        response = self.client.get(url, params={**params, 'crumb': crumb})
+        if response.status_code == 401:
+            response = self.client.get(url, params={**params, 'crumb': get_crumb(crumb)})
+        return response
+
+    def analyst_snapshot(self, symbol):
+        def document(payload):
+            records = (payload.get('quoteSummary') or {}).get('result') or []
+            if not records or not isinstance(records[0], dict):
+                raise ValueError('No company research from the market-data source.')
+            return records[0]
+
+        fetched = self.fetch('/v10/finance/quoteSummary/' + quote(symbol, safe=''), {'modules': SUMMARY_MODULES},
+                             ttl=3600, summary=True, validate=lambda payload, _: document(payload))
+        return dict(normalize_research(document(fetched['payload'])), symbol=symbol,
+                    source_url=f'https://finance.yahoo.com/quote/{quote(symbol, safe="")}/analysis/',
+                    fetched_at=fetched['fetched_at'], stale=fetched['stale'])
 
     def search(self, query):
         try:
@@ -159,7 +204,8 @@ class PublicMarketData:
             bars = []
             regular_end = ((metadata.get('currentTradingPeriod') or {}).get('regular') or {}).get('end')
             today = datetime.fromtimestamp(now, IST).date().isoformat()
-            for timestamp, close in zip(result.get('timestamp', []), quotes['close']):
+            volumes = quotes.get('volume') or []
+            for index, (timestamp, close) in enumerate(zip(result.get('timestamp', []), quotes['close'])):
                 session = datetime.fromtimestamp(timestamp, IST).date().isoformat()
                 if close is None:
                     continue
@@ -167,7 +213,10 @@ class PublicMarketData:
                     raise ValueError('The source supplied an invalid closing price.')
                 if session == today and (regular_end is None or now < regular_end):
                     continue
-                bars.append({'date': session, 'close': close})
+                bar = {'date': session, 'close': close}
+                if index < len(volumes) and type(volumes[index]) is int and volumes[index] >= 0:
+                    bar['volume'] = volumes[index]
+                bars.append(bar)
             bars.sort(key=lambda bar: bar['date'])
             if len({bar['date'] for bar in bars}) != len(bars):
                 raise ValueError('Complete daily closing history is unavailable.')
@@ -204,16 +253,20 @@ class PublicMarketData:
             'source_url': f'https://finance.yahoo.com/quote/{quote(symbol, safe="")}/',
         }
 
-    def news(self, company):
+    def news(self, company, broker_research=False):
         company = company.replace('"', '').strip()
         for suffix in (' Limited', ' Ltd.', ' Ltd'):
             if company.lower().endswith(suffix.lower()):
                 company = company[:-len(suffix)]
                 break
+        query = f'"{company}" ("price target" OR "brokerage rating" OR "analyst rating") when:120d' if broker_research else f'"{company}" stock when:30d'
         fetched = self.fetch('/rss/search', {
-            'q': f'"{company}" stock when:30d', 'hl': 'en-IN', 'gl': 'IN', 'ceid': 'IN:en',
+            'q': query, 'hl': 'en-IN', 'gl': 'IN', 'ceid': 'IN:en',
         }, ttl=1800, rss=True)
-        return {'items': fetched['payload']['items'], 'stale': fetched['stale'],
+        items = fetched['payload']['items']
+        if broker_research:
+            items = [item for item in items if search_key(company) in search_key(item['title'])]
+        return {'items': items, 'stale': fetched['stale'],
                 'fetched_at': fetched['fetched_at'], 'source': 'Google News'}
 
     @staticmethod
@@ -265,3 +318,43 @@ class PublicMarketData:
                     if isinstance(day, str):
                         rows.setdefault(day, {'period_end': day})[field] = value
         return [rows[day] for day in sorted(rows, reverse=True)[:5]]
+
+
+def normalize_research(data):
+    def number(section, key):
+        raw = (data.get(section) or {}).get(key)
+        value = raw.get('raw') if isinstance(raw, dict) else raw
+        return value if type(value) in (int, float) and math.isfinite(value) else None
+
+    profile = data.get('assetProfile') or {}
+    financial = data.get('financialData') or {}
+    trends = []
+    for row in (data.get('recommendationTrend') or {}).get('trend') or []:
+        counts = {key: row.get(key) for key in RATINGS}
+        if row.get('period') in {'0m', '-1m', '-2m', '-3m'} and all(type(value) is int and value >= 0 for value in counts.values()) and sum(counts.values()):
+            trends.append({'period': row['period'], **counts})
+    updates = []
+    for row in (data.get('upgradeDowngradeHistory') or {}).get('history') or []:
+        firm, rating, timestamp = row.get('firm'), row.get('toGrade'), row.get('epochGradeDate')
+        if isinstance(firm, str) and firm and isinstance(rating, str) and rating and type(timestamp) is int and 0 < timestamp < 4102444800:
+            previous = row.get('fromGrade')
+            updates.append({'firm': firm, 'rating': rating, 'previous': previous if isinstance(previous, str) else None, 'timestamp': timestamp})
+    current = next((row for row in trends if row['period'] == '0m'), None)
+    label = financial.get('recommendationKey')
+    currency = financial.get('financialCurrency')
+    targets = {key: number('financialData', key) if currency == 'INR' else None
+               for key in ('targetLowPrice', 'targetMeanPrice', 'targetHighPrice')}
+    return {
+        'sector': profile.get('sector') if isinstance(profile.get('sector'), str) else None,
+        'industry': profile.get('industry') if isinstance(profile.get('industry'), str) else None,
+        'website': profile.get('website') if str(profile.get('website', '')).startswith('https://') else None,
+        'valuation': {key: number(section, key) for section, key in (
+            ('summaryDetail', 'marketCap'), ('summaryDetail', 'trailingPE'), ('summaryDetail', 'forwardPE'),
+            ('defaultKeyStatistics', 'priceToBook'), ('defaultKeyStatistics', 'trailingEps'),
+            ('financialData', 'returnOnEquity'), ('financialData', 'profitMargins'),
+        )},
+        'consensus': {'label': label if isinstance(label, str) and label != 'none' else None,
+                      'count': sum(current[key] for key in RATINGS) if current else number('financialData', 'numberOfAnalystOpinions'),
+                      'trends': trends, 'targets': targets,
+                      'updates': sorted(updates, key=lambda row: row['timestamp'], reverse=True)[:12]},
+    }

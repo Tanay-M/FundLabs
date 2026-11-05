@@ -92,7 +92,9 @@ export const listSavedRuns = async (cursor = null) => {
 export const getSavedRun = async (id) => (await portfolioApi.get(`/api/runs/${id}`)).data;
 export const replaySavedRun = async (id) => (await portfolioApi.post(`/api/runs/${id}/replay`)).data;
 export const explainSavedRun = async (id, question) => (await portfolioApi.post(`/api/runs/${id}/explanation`, { question })).data;
-export const searchStocks = async (query) => (await api.get('/api/stocks/search', { params: { q: query } })).data;
-export const analyzeStock = async (request) => (await api.post('/api/stocks/analyze', request)).data;
+export const searchStocks = async (query, signal) => (await api.get('/api/stocks/search', { params: { q: query }, signal })).data;
+export const analyzeStock = async (request, includeResearch = true) => (await api.post('/api/stocks/analyze', request, { params: { include_research: includeResearch } })).data;
+export const getStockOverview = async (symbol, signal) => (await api.get(`/api/stocks/${encodeURIComponent(symbol)}/overview`, { signal })).data;
+export const getStockResearch = async (symbol, signal) => (await api.get(`/api/stocks/${encodeURIComponent(symbol)}/research`, { signal })).data;
 
 export default api;

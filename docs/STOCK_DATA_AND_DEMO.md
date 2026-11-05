@@ -22,6 +22,14 @@ Tata Capital publishes financial reports, investor presentations, and earnings-c
 
 ## Implemented stock workflow
 
+Open `/stocks` to see Tata Capital or search for another NSE or BSE listing. The quote and daily chart load first, with 1M, 3M, 6M, and 1Y windows based on roughly 21 trading sessions per month. The chart includes volume when available, closing extremes, and the largest decline from a closing peak in that window. The purchase form is optional and uses one date input for typing or calendar selection.
+
+`GET /api/stocks/{symbol}/overview` loads the quote and completed daily bars. `GET /api/stocks/{symbol}/research` reuses the same cached bars and fetches peers, quarterly results, analyst data, and headlines concurrently through a six-worker pool. Failed optional feeds yield empty sections. The peer pipeline checks the candidate industry, removes duplicate listings, intersects trading dates, and rebases each series to 100 on its first shared session. `POST /api/stocks/analyze?include_research=false` computes position results without fetching research the page already requested.
+
+Analyst consensus and named rating changes come from separate Yahoo Finance fields. The backend opens an anonymous Yahoo session and caches research responses for one hour. It backs off after a session refresh failure. Ratings are linked to the source and shown with retrieval time. Named changes are sparse for Indian equities. A separate headline search finds public reporting about broker calls and two source-checked Tata Capital examples show dated broker targets. These examples do not feed the rolling consensus. https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_recommendations.html and https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_upgrades_downgrades.html
+
+The app uses Kalshi's published Dark Green (`#014737`) and Darkmode Green (`#00DD94`) with FundLabs branding. The chart-first stock page, horizontal navigation, and price and volume panels follow the public Kalshi layout. https://kalshi.com/brandkit and https://alpha.kalshi.com/pro/help/charts
+
 Search by company name, trading symbol, BSE scrip code, or ISIN. Select the NSE or BSE listing, then enter a buy price and quantity. Type an optional purchase date in YYYY-MM-DD format or pick it on the calendar. A dated purchase enables historical position metrics and split adjustment. A blank date values the entered current shares at the latest available price using the entered cost per share. The latest reported quote and its timestamp are shown separately from daily closes.
 
 Position analysis uses the entered cost basis, not a hypothetical first-open fill. It reports latest quote P/L, best and worst daily closing P/L, the best observed closing exit, maximum position drawdown, and daily-return volatility. The best observed exit is hindsight over the available history. It does not identify a future optimal selling date.
@@ -34,7 +42,7 @@ Available quarterly revenue, net income, and diluted EPS are displayed with quar
 
 Yahoo search and prices use a bounded 64-entry cache with a 15-minute TTL. Quarterly figures, peer suggestions, and the NSE/BSE directory each refresh after one day. A network failure can return a cached response. Cached prices and financials retain their original timestamp. A fresh process has no cached fallback. Purchase prices and quantities stay within FundLabs.
 
-Market cap, valuation ratios, sector-specific KPIs, complete news coverage, and official-report RAG summaries are future extensions. Free feeds cannot be assumed to provide complete comparable fields for every Indian company. Public deployment needs data-use rights distinct from local personal use.
+Market cap and valuation ratios appear when the source supplies them. Sector-specific KPIs and official-report RAG summaries are future extensions. Free feeds cannot be assumed to provide complete comparable fields for every Indian company. Public deployment needs data-use rights distinct from local personal use.
 
 ## Portfolio Lab worked demo
 

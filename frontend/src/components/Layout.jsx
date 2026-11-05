@@ -1,47 +1,52 @@
 import { useEffect } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { ChartNoAxesCombined, FlaskConical, House, Layers3, LogOut, UserRound } from 'lucide-react';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { ChartNoAxesCombined, LogOut, Search } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const pages = [
-  { to: '/', label: 'Overview', icon: House },
-  { to: '/stocks', label: 'Stock Desk', icon: ChartNoAxesCombined },
-  { to: '/portfolio-lab', label: 'Portfolio Lab', icon: FlaskConical },
-  { to: '/dashboard', label: 'Fund Compare', icon: Layers3 },
+  { to: '/', label: 'Discover' },
+  { to: '/stocks', label: 'Stocks' },
+  { to: '/portfolio-lab', label: 'Portfolio Lab' },
+  { to: '/dashboard', label: 'Mutual Funds' },
 ];
 
 export default function Layout() {
   const { user, logout } = useAuth();
-  const { pathname, hash } = useLocation();
-  const page = pages.find(item => item.to === pathname);
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const target = hash && document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView();
-    else window.scrollTo(0, 0);
-  }, [pathname, hash]);
+    else if (!hash) window.scrollTo(0, 0);
+  }, [pathname, search, hash]);
+
+  function submit(event) {
+    event.preventDefault();
+    const term = new FormData(event.currentTarget).get('market').trim();
+    if (term.length >= 2) {
+      navigate({ pathname: '/stocks', search: new URLSearchParams({ q: term }).toString() });
+      event.currentTarget.reset();
+    }
+  }
 
   return <div className="app-shell">
     <a className="skip-link" href="#workspace">Skip to workspace</a>
-    <aside className="app-sidebar">
-      <NavLink to="/" className="app-brand"><span className="brand-mark"><ChartNoAxesCombined size={21} /></span>
-        <span>FundLabs<small>INVESTMENT WORKSPACE</small></span>
-      </NavLink>
-      <nav aria-label="Workspace" className="app-navigation">
-        {pages.map(page => <NavLink key={page.to} end to={page.to}><page.icon size={18} /><span>{page.label}</span></NavLink>)}
-      </nav>
-      <div className="sidebar-note"><span /> Indian market research</div>
-    </aside>
-    <div className="app-body">
-      <header className="topbar">
-        <span className="topbar-path"><span>Workspace</span><span aria-hidden="true">/</span><strong>{page?.label}</strong></span>
-        {user ? <div className="flex items-center gap-2">
-          {user.picture && <img className="size-7 rounded-full" src={user.picture} alt="" />}
-          <span className="hidden sm:inline">{user.name}</span>
-          <button type="button" className="topbar-account" onClick={logout}><LogOut size={16} /> Sign out</button>
-        </div> : <NavLink className="topbar-account" to="/#account"><UserRound size={16} /> Guest</NavLink>}
-      </header>
-      <main id="workspace" tabIndex={-1}><Outlet /></main>
-    </div>
+    <header className="market-header">
+      <div className="market-header-inner">
+        <NavLink to="/" className="app-brand"><span className="brand-mark"><ChartNoAxesCombined size={20} /></span>FundLabs</NavLink>
+        <nav aria-label="Workspace" className="market-navigation">
+          {pages.map(page => <NavLink key={page.to} end to={page.to}>{page.label}</NavLink>)}
+        </nav>
+        {pathname !== '/stocks' && <form className="market-search global-search" onSubmit={submit}>
+          <Search size={16} aria-hidden="true" />
+          <input name="market" type="search" placeholder="Search Indian equities" aria-label="Search Indian equities" minLength="2" maxLength="80" required />
+          <button type="submit">Go</button>
+        </form>}
+        {user ? <button type="button" className="topbar-account" onClick={logout}><LogOut size={15} /> Sign out</button>
+          : <NavLink className="topbar-account" to="/#account">Account</NavLink>}
+      </div>
+    </header>
+    <main id="workspace" tabIndex={-1}><Outlet /></main>
   </div>;
 }

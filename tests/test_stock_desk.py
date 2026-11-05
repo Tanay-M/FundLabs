@@ -64,6 +64,35 @@ class PurchaseAnalysisTests(unittest.TestCase):
 
 
 class MarketCacheTests(unittest.TestCase):
+    def test_anonymous_analyst_session_and_normalized_report(self):
+        paths = []
+        trend = {'period': '0m', 'strongBuy': 2, 'buy': 3, 'hold': 1, 'sell': 0, 'strongSell': 0}
+        def upstream(request):
+            paths.append(request.url.path)
+            if request.url.host == 'fc.yahoo.com':
+                return httpx.Response(404, headers={'Set-Cookie': 'A3=anon; Domain=.yahoo.com; Path=/'})
+            if request.url.path == '/v1/test/getcrumb':
+                return httpx.Response(200, text='anonymous')
+            self.assertEqual(request.url.params['crumb'], 'anonymous')
+            self.assertIn('A3=anon', request.headers.get('cookie', ''))
+            return httpx.Response(200, json={'quoteSummary': {'result': [{
+                'financialData': {'financialCurrency': 'INR', 'recommendationKey': 'buy', 'targetMeanPrice': {'raw': 325}},
+                'recommendationTrend': {'trend': [trend, {**trend, 'period': '-1m', 'sell': -1}]},
+                'upgradeDowngradeHistory': {'history': [
+                    {'firm': 'Example Research', 'toGrade': 'Buy', 'fromGrade': 'Hold', 'epochGradeDate': 1720000000},
+                ]},
+            }]}})
+
+        provider = PublicMarketData(transport=httpx.MockTransport(upstream))
+        self.addCleanup(provider.client.close)
+        result = provider.analyst_snapshot('TEST.NS')
+        self.assertEqual(result['consensus']['count'], 6)
+        self.assertEqual(result['consensus']['trends'], [trend])
+        self.assertEqual(result['consensus']['targets']['targetMeanPrice'], 325)
+        self.assertEqual(result['consensus']['updates'][0]['firm'], 'Example Research')
+        self.assertEqual(provider.analyst_snapshot('TEST.NS'), result)
+        self.assertEqual(len(paths), 3)
+
     def test_directory_resolves_listings_when_yahoo_search_is_unavailable(self):
         def upstream(request):
             for exchange in ('NSE', 'BSE'):
@@ -189,13 +218,41 @@ class StockApiTests(unittest.TestCase):
                 raise MarketDataUnavailable('No quarterly figures')
             def peer_candidates(self, symbol, company):
                 return [{'symbol': 'PEER.NS'}]
-            def news(self, symbol):
+            def news(self, symbol, broker_research=False):
                 return {'items': [], 'stale': False, 'fetched_at': self.clock()}
+            def analyst_snapshot(self, symbol):
+                raise MarketDataUnavailable('No analyst coverage')
         app = FastAPI()
         app.include_router(router)
         app.dependency_overrides[get_market_data] = Provider
         self.client = TestClient(app)
         self.addCleanup(self.client.close)
+
+    def test_quote_and_research_work_without_purchase_and_isolate_optional_failures(self):
+        overview = self.client.get('/api/stocks/TEST.NS/overview').json()
+        self.assertEqual(overview['latest_quote'], 36)
+        self.assertEqual(overview['previous_close'], 35)
+        self.assertEqual(overview['quote_change_pct'], 2.86)
+        self.assertEqual(len(overview['daily']), 3)
+        self.assertNotIn('position', overview)
+
+        research = self.client.get('/api/stocks/TEST.NS/research').json()
+        self.assertIsNone(research['analysts'])
+        self.assertIsNone(research['quarters'])
+        peers = research['peer_comparison']
+        self.assertEqual(peers['sessions'], 3)
+        self.assertEqual(peers['series'][0]['values'], {'TEST.NS': 100, 'PEER.NS': 100})
+        self.assertEqual(peers['series'][1]['values'], {'TEST.NS': 50, 'PEER.NS': 50})
+
+    def test_purchase_can_skip_research(self):
+        response = self.client.post('/api/stocks/analyze?include_research=false', json={
+            'symbol': 'TEST.NS', 'buy_price': 30, 'quantity': 3,
+        })
+        self.assertEqual(response.status_code, 200, response.text)
+        result = response.json()
+        self.assertEqual(result['current_pnl'], 18)
+        self.assertIsNone(result['peer_comparison'])
+        self.assertEqual(result['warnings'], [])
 
     def test_missing_optional_financials_does_not_hide_the_price_analysis(self):
         response = self.client.post('/api/stocks/analyze', json={

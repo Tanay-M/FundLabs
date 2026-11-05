@@ -26,6 +26,7 @@ app.include_router(stock_router)
 install_observability(app)
 logging.basicConfig(level=logging.INFO, format='%(message)s')
 logging.getLogger('azure').setLevel(logging.WARNING)
+logging.getLogger('httpx').setLevel(logging.WARNING)
 
 # Setup CORS
 app.add_middleware(

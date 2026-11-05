@@ -69,7 +69,7 @@ def analyze_purchase(bars, splits, symbol, buy_date, buy_price, quantity, allow_
     }
 
 
-def compare_peers(primary, peers, buy_date):
+def compare_peers(primary, peers, buy_date, include_curve=False):
     all_bars = {primary['symbol']: primary['bars']}
     all_bars.update({peer['symbol']: peer['bars'] for peer in peers})
     histories = {symbol: {bar['date']: bar['close'] for bar in bars
@@ -78,9 +78,18 @@ def compare_peers(primary, peers, buy_date):
     if len(common) < 2:
         return None
     dates = sorted(common)
-    return {
+    comparison = {
         'from': dates[0], 'through': dates[-1],
         'method': 'Split-adjusted price returns over the same common sessions; each stock starts at 100.',
         'returns': {symbol: round((values[dates[-1]] / values[dates[0]] - 1) * 100, 2)
                     for symbol, values in histories.items()},
     }
+    if include_curve:
+        comparison['series'] = [
+            {'date': day, 'values': {symbol: round(values[day] / values[dates[0]] * 100, 2)
+                                    for symbol, values in histories.items()}}
+            for day in dates
+        ]
+        comparison['names'] = {stock['symbol']: stock.get('name', stock['symbol']) for stock in [primary, *peers]}
+        comparison['sessions'] = len(dates)
+    return comparison

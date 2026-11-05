@@ -1,13 +1,12 @@
-import { useId, useState } from 'react';
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Search } from 'lucide-react';
-import { analyzeStock, searchStocks } from '../api';
-import { chartTooltip, compactMoney, formatMoney as format, returnTone, signedMoney, signedPercent } from '../lib/chartFormat';
+import { useEffect, useId, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Area, AreaChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { ArrowDownRight, ArrowUpRight, ChevronDown, Search } from 'lucide-react';
+import { analyzeStock, getStockOverview, getStockResearch, searchStocks } from '../api';
+import { chartTooltip, compactMoney, formatMoney as format, returnTone, signedMoney, signedPercent, stamp } from '../lib/chartFormat';
 import MetricTile from './MetricTile';
-
-const inputStyle = 'workspace-input';
-const buttonStyle = 'workspace-button';
-const stamp = value => value ? new Date(value * 1000).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST' : 'Unavailable';
+import StockPriceChart from './StockPriceChart';
+import { AnalystResearch, Earnings, PeerComparison, StockNews } from './StockResearch';
 
 function message(error) {
   const detail = error.response?.data?.detail;
@@ -21,7 +20,7 @@ function PositionChart({ curve, invested }) {
   const low = Math.min(0, ...curve.map(point => Number(point.pnl)));
   const high = Math.max(0, ...curve.map(point => Number(point.pnl)));
   const zero = high === low ? 0 : high / (high - low);
-  return <section className="panel grid gap-2">
+  return <section className="grid gap-2">
     <h3 className="section-heading">Position P/L over time</h3>
     <p className="muted text-sm">Daily closing value relative to your {format(invested)} cost.</p>
     <div className="h-64 min-w-0" aria-label="Historical position profit and loss chart">
@@ -45,171 +44,184 @@ function PositionChart({ curve, invested }) {
   </section>;
 }
 
-function PeerComparison({ peers }) {
-  const rows = peers ? Object.entries(peers.returns).map(([symbol, value]) => ({ symbol, value })) : [];
-  return <section className="panel grid gap-3">
-    <h3 className="section-heading">Automatic peer comparison</h3>
-    {peers ? <>
-      <p className="muted text-sm">Same-industry suggestions · {peers.from} to {peers.through}. {peers.method}</p>
-      <div className="h-52 min-w-0" aria-label="Peer price return chart">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={rows} margin={{ right: 12 }}>
-            <CartesianGrid stroke="var(--border)" vertical={false} />
-            <XAxis dataKey="symbol" interval={0} tick={{ fontSize: 10 }} />
-            <YAxis width={48} tickFormatter={value => `${value}%`} tick={{ fontSize: 11 }} />
-            <ReferenceLine y={0} stroke="var(--muted-foreground)" />
-            <Tooltip formatter={signedPercent} contentStyle={chartTooltip} cursor={{ fill: 'var(--muted)' }} />
-            <Bar dataKey="value" name="Price return" maxBarSize={34} isAnimationActive={false}>
-              {rows.map(row => <Cell key={row.symbol} fill={row.value < 0 ? 'var(--negative)' : row.value > 0 ? 'var(--positive)' : 'var(--muted-foreground)'} />)}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-      <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">{rows.map(({ symbol, value }) => <li key={symbol}>{symbol} <strong className={value < 0 ? 'loss' : value > 0 ? 'gain' : ''}>{signedPercent(value)}</strong></li>)}</ul>
-    </> : <p className="muted text-sm">No same-industry peers with overlapping price history were available from the feed.</p>}
-  </section>;
-}
-
-function PurchaseDate() {
-  const [value, setValue] = useState('');
-  const today = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Kolkata'}).format(new Date());
-  return <div className="grid gap-1 text-sm">
-    <label htmlFor="purchase-date">Purchase date (optional)</label>
-    <div className="flex flex-wrap gap-2">
-      <input id="purchase-date" className={inputStyle + ' min-w-32 flex-1'} name="date" value={value}
-        onChange={event => setValue(event.target.value)} placeholder="YYYY-MM-DD"
-        pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" aria-describedby="purchase-date-help" />
-      <input type="date" aria-label="Choose purchase date from calendar" className={inputStyle}
-        value={/^\d{4}-\d{2}-\d{2}$/.test(value) ? value : ''} max={today}
-        onChange={event => setValue(event.target.value)} />
-    </div>
-    <p id="purchase-date-help" className="muted text-xs">Type YYYY-MM-DD or use the calendar. Leave blank for current P/L using your current share count and cost per share.</p>
-  </div>;
-}
-
-function QuarterlyResults({ data, issuerUrl, sourceUrl }) {
-  const latest = data.items[0];
-  return <section className="panel grid gap-3">
-    <h3 className="section-heading">Quarterly financial snapshot</h3>
-    {latest ? <>
-      <p>For the quarter ended {latest.period_end}, the feed reports revenue of {format(latest.quarterlyTotalRevenue)}, net income of {format(latest.quarterlyNetIncome)}, and diluted EPS of {format(latest.quarterlyDilutedEPS)}.</p>
-      <div className="table-wrap"><table className="data-table">
-        <thead><tr>{['Quarter ended', 'Revenue (₹ crore)', 'Net income (₹ crore)', 'Diluted EPS (₹)'].map(label => <th key={label} className="p-2">{label}</th>)}</tr></thead>
-        <tbody>{data.items.map(row => <tr key={row.period_end}>
-          <td className="p-2">{row.period_end}</td>
-          <td>{row.quarterlyTotalRevenue == null ? '—' : (row.quarterlyTotalRevenue / 1e7).toLocaleString('en-IN', {maximumFractionDigits:2})}</td>
-          <td>{row.quarterlyNetIncome == null ? '—' : (row.quarterlyNetIncome / 1e7).toLocaleString('en-IN', {maximumFractionDigits:2})}</td>
-          <td>{format(row.quarterlyDilutedEPS)}</td>
-        </tr>)}</tbody>
-      </table></div>
-      <p className="muted text-sm">{data.basis} Retrieved {stamp(data.fetched_at)}{data.stale ? ' · Cached after a refresh failure' : ''}.</p>
-    </> : <p>The free feed has no quarterly figures for this stock.</p>}
-    <div className="flex flex-wrap gap-4 text-sm data-link">
-      <a href={sourceUrl + 'financials/'} target="_blank" rel="noreferrer">Provider financials</a>
-      {issuerUrl && <a href={issuerUrl} target="_blank" rel="noreferrer">Official company reports and presentations</a>}
-    </div>
-  </section>;
-}
-
-function StockResult({ data }) {
-  const { position: p, price_metrics: metrics, peer_comparison: peers } = data;
-  const hasQuote = data.current_value != null;
-  const pnl = data.current_pnl ?? p.pnl;
-  return <div className="grid min-w-0 gap-4" aria-label="Stock analysis results">
-    <section className="panel grid gap-4">
-      <header>
-        <p className="eyebrow">{p.symbol}</p>
-        <h2 className="mt-1 text-2xl font-bold tracking-tight">{data.company_name}</h2>
-        <p className="muted mt-1 text-sm">Latest reported quote {format(data.latest_quote)} · {stamp(data.quote_time)}{p.as_of && ` · Daily closes through ${p.as_of}`}</p>
-      </header>
-      {data.warnings.map(warning => <p role="status" className="notice" key={warning}>{warning}</p>)}
-      {p.first_session && p.first_session !== p.buy_date && <p className="notice">First available closing session after your purchase date is {p.first_session}.</p>}
-      <div className="grid gap-3 sm:grid-cols-3">
-        <MetricTile label="Recorded cost" value={format(p.invested)} />
-        <MetricTile label={hasQuote ? 'Value at latest quote' : 'Value at latest daily close'} value={format(data.current_value ?? p.ending_value)} tone="accent" />
-        <MetricTile label={hasQuote ? 'P/L at latest quote' : 'P/L at latest daily close'} value={signedMoney(pnl)} tone={returnTone(pnl)} />
-        {p.buy_date && <>
-          <MetricTile label="Best daily closing P/L" value={signedMoney(p.peak?.pnl)} detail={p.peak?.date} tone={returnTone(p.peak?.pnl)} />
-          <MetricTile label="Worst daily closing P/L" value={signedMoney(p.trough?.pnl)} detail={p.trough?.date} tone={returnTone(p.trough?.pnl)} />
-          <MetricTile label="Maximum position drawdown" value={p.max_drawdown_pct == null ? 'Unavailable' : `${p.max_drawdown_pct}%`} tone={p.max_drawdown_pct > 0 ? 'negative' : undefined} />
-          <MetricTile label="Annualized daily volatility" value={p.annualized_volatility_pct == null ? 'Insufficient history' : `${p.annualized_volatility_pct}%`} />
-        </>}
-        <MetricTile label="52-week high / low" value={format(metrics.fifty_two_week_high) + ' / ' + format(metrics.fifty_two_week_low)} />
-        <MetricTile label="50-session / 200-session average" value={format(metrics.sma50) + ' / ' + format(metrics.sma200)} />
-        <MetricTile label="Reported session volume" value={metrics.volume == null ? 'Unavailable' : metrics.volume.toLocaleString('en-IN')} />
-      </div>
-      <p className="muted text-sm">{p.buy_date
-        ? `${p.original_shares} shares recorded at ${format(p.buy_price)} on ${p.buy_date}. Split-equivalent current shares ${p.current_shares}.`
-        : `${p.current_shares} shares at ${format(p.buy_price)} each on today's share basis. Add a purchase date to see position highs, lows, and split history.`} {p.scope}</p>
-      {p.best_historical_exit && <p className="notice">Best observed closing exit was {p.best_historical_exit.date} at a position value of {format(p.best_historical_exit.value)}. This calculation uses hindsight.</p>}
-    </section>
-    {p.curve.length > 0 && <PositionChart curve={p.curve} invested={p.invested} />}
-    <PeerComparison peers={peers} />
-    <QuarterlyResults data={data.quarters} issuerUrl={data.issuer_reports_url} sourceUrl={data.source.url} />
-    <section className="panel grid gap-3"><h3 className="section-heading">Recent headlines</h3>
-      {data.news.items.length ? data.news.items.map(item => <a key={item.url} href={item.url} target="_blank" rel="noreferrer" className="data-link">{item.title}<span className="muted block text-sm font-normal">{item.publisher} · {stamp(item.published_at)}</span></a>) : <p>No headlines are available from the feed for this company.</p>}
-      {data.news.source && <p className="muted text-sm">Source {data.news.source} · Retrieved {stamp(data.news.fetched_at)}</p>}
-      {data.news.stale && <p className="notice">Cached headlines after a refresh failure. Retrieved {stamp(data.news.fetched_at)}.</p>}
-      <a className="data-link" href={'https://news.google.com/search?q=' + encodeURIComponent(data.company_name + ' stock')} target="_blank" rel="noreferrer">Open a current news search</a>
-    </section>
-    <p className="break-all text-xs muted"><a href={data.source.url} target="_blank" rel="noreferrer">{data.source.name}</a> · Retrieved {stamp(data.source.fetched_at)} · {data.source.stale ? 'Stale cached response' : '15-minute price cache'} · Source fingerprint {data.source.snapshot_id.slice(0,12)}</p>
-  </div>;
-}
-
-export default function StockDesk() {
-  const [query, setQuery] = useState('Tata Capital');
-  const [matches, setMatches] = useState([]);
-  const [selected, setSelected] = useState(null);
+function Purchase({ symbol }) {
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata' }).format(new Date());
 
-  async function search(event) {
-    event.preventDefault();
-    setBusy(true); setError('');
-    setMatches([]);
-    setSelected(null);
-    setResult(null);
-    try {
-      const stocks = await searchStocks(query.trim());
-      setMatches(stocks);
-      if (!stocks.length) setError('No matching NSE or BSE shares. Try the full company name, symbol, BSE code, or ISIN.');
-    }
-    catch (failure) { setError(message(failure)); }
-    finally { setBusy(false); }
-  }
   async function submit(event) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     setBusy(true); setError(''); setResult(null);
     try {
-      setResult(await analyzeStock({symbol:selected.symbol, buy_date:form.get('date') || null,
-        buy_price:form.get('price'), quantity:Number(form.get('quantity'))}));
-    } catch (failure) { setError(message(failure)); }
-    finally { setBusy(false); }
+      setResult(await analyzeStock({ symbol, buy_date: form.get('date') || null,
+        buy_price: form.get('price'), quantity: Number(form.get('quantity')) }, false));
+    } catch (failure) {
+      setError(message(failure));
+    } finally {
+      setBusy(false);
+    }
   }
-  return <div className="page">
-    <header className="page-heading"><p className="eyebrow">EQUITY RESEARCH</p><h1>Stock Desk</h1><p>Value an NSE or BSE purchase, compare peers, and review financials and recent headlines.</p></header>
-    <section className="panel grid gap-4" aria-labelledby="stock-lookup">
-      <h2 id="stock-lookup" className="section-heading">Find a listed company</h2>
-      <form onSubmit={search} className="flex flex-wrap gap-3">
-        <input aria-label="Company name, stock symbol, BSE code, or ISIN" placeholder="Company name, symbol, BSE code, or ISIN" value={query} onChange={event => setQuery(event.target.value)} className={inputStyle + ' flex-1'} minLength="2" maxLength="80" required />
-        <button className={buttonStyle} disabled={busy}><Search size={16} /> Find stock</button>
+
+  const position = result?.position;
+  const pnl = result?.current_pnl ?? position?.pnl;
+  return <details className="purchase-panel" id="purchase">
+    <summary><span><strong>Analyze my purchase</strong><small>See what your shares are worth.</small></span><ChevronDown size={18} /></summary>
+    <form onSubmit={submit} className="grid gap-3">
+      <label className="field-label">Cost per share (₹)<input className="workspace-input" name="price" type="number" min="0.01" max="10000000" step="0.01" required /></label>
+      <label className="field-label">Number of shares<input className="workspace-input" name="quantity" type="number" min="1" max="1000000" defaultValue="1" required /></label>
+      <label className="field-label">Purchase date <span className="muted text-xs">Optional</span>
+        <input className="workspace-input w-full" type="date" name="date" max={today} aria-describedby="purchase-date-help" />
+      </label>
+      <p id="purchase-date-help" className="muted text-xs">Type a date or use the calendar. A date adds your position history and split adjustments.</p>
+      <button className="workspace-button" disabled={busy}>{busy ? 'Calculating…' : 'Analyze purchase'}</button>
+    </form>
+    {error && <p role="alert" className="notice error mt-3">{error}</p>}
+    {position && <div className="mt-4 grid min-w-0 gap-3">
+      <MetricTile label={result.current_value != null ? 'Value at latest reported quote' : 'Value at latest close'} value={format(result.current_value ?? position.ending_value)} />
+      <MetricTile label="Unrealized P/L" value={signedMoney(pnl)} tone={returnTone(pnl)} />
+      {result.warnings.map(warning => <p key={warning} className="notice">{warning}</p>)}
+      {position.first_session && position.first_session !== position.buy_date && <p className="notice">The first available closing session is {position.first_session}.</p>}
+      {position.curve.length > 0 && <>
+        <dl className="stock-facts">
+          <div><dt>Best closing P/L</dt><dd>{signedMoney(position.peak.pnl)} · {position.peak.date}</dd></div>
+          <div><dt>Worst closing P/L</dt><dd>{signedMoney(position.trough.pnl)} · {position.trough.date}</dd></div>
+          <div><dt>Maximum drawdown</dt><dd>{position.max_drawdown_pct}%</dd></div>
+          <div><dt>Annualized volatility</dt><dd>{position.annualized_volatility_pct == null ? 'Unavailable' : position.annualized_volatility_pct + '%'}</dd></div>
+        </dl>
+        <PositionChart curve={position.curve} invested={position.invested} />
+        <p className="muted text-xs">Best observed closing value {format(position.best_historical_exit.value)} on {position.best_historical_exit.date}.</p>
+      </>}
+      <p className="muted text-xs">Cost basis {format(position.invested)} · {position.current_shares} current shares. {position.scope}</p>
+    </div>}
+  </details>;
+}
+
+function Facts({ stock, research }) {
+  const p = stock.price_metrics;
+  const valuation = research?.analysts?.valuation;
+  const ratio = value => value == null ? 'Unavailable' : Number(value).toFixed(2) + '×';
+  const pct = value => value == null ? 'Unavailable' : (value * 100).toFixed(2) + '%';
+  return <section className="quote-facts"><h2 className="section-heading">Key statistics</h2>
+    <dl className="stock-facts">
+      <div><dt>Previous close</dt><dd>{format(stock.previous_close)}</dd></div>
+      <div><dt>52-week range</dt><dd>{format(p.fifty_two_week_low)} – {format(p.fifty_two_week_high)}</dd></div>
+      <div><dt>Session volume</dt><dd>{p.volume?.toLocaleString('en-IN') ?? 'Unavailable'}</dd></div>
+      <div><dt>50 / 200-session SMA</dt><dd>{format(p.sma50)} / {format(p.sma200)}</dd></div>
+      {valuation && <>
+        <div><dt>Market cap</dt><dd>{compactMoney(valuation.marketCap)}</dd></div>
+        <div><dt>Trailing / forward P/E</dt><dd>{ratio(valuation.trailingPE)} / {ratio(valuation.forwardPE)}</dd></div>
+        <div><dt>Price-to-book</dt><dd>{ratio(valuation.priceToBook)}</dd></div>
+        <div><dt>Return on equity</dt><dd>{pct(valuation.returnOnEquity)}</dd></div>
+        <div><dt>Profit margin</dt><dd>{pct(valuation.profitMargins)}</dd></div>
+      </>}
+    </dl>
+  </section>;
+}
+
+function StockWorkspace({ symbol }) {
+  const [stock, setStock] = useState(null);
+  const [research, setResearch] = useState(null);
+  const [quoteError, setQuoteError] = useState('');
+  const [researchError, setResearchError] = useState('');
+
+  useEffect(() => {
+    const request = new AbortController();
+    getStockOverview(symbol, request.signal).then(data => {
+      if (request.signal.aborted) return;
+      setStock(data);
+      return getStockResearch(symbol, request.signal)
+        .then(details => { if (!request.signal.aborted) setResearch(details); })
+        .catch(error => { if (!request.signal.aborted) setResearchError(message(error)); });
+    }).catch(error => { if (!request.signal.aborted) setQuoteError(message(error)); });
+    return () => request.abort();
+  }, [symbol]);
+
+  if (quoteError) return <p role="alert" className="notice error">{quoteError}</p>;
+  if (!stock) return <p role="status" className="market-loading">Loading {symbol} price history…</p>;
+
+  const change = stock.quote_change_pct;
+  const price = stock.latest_quote ?? stock.daily.at(-1)?.close;
+  return <div className="stock-workspace">
+    <div className="stock-heading">
+      <div className="ticker-mark" aria-hidden="true">{symbol.slice(0, 2)}</div>
+      <div><p className="eyebrow">{symbol.slice(0, -3)} / {symbol.endsWith('.NS') ? 'NSE' : 'BSE'}</p>
+        <h1>{stock.company_name}</h1>
+        {research?.analysts?.industry && <p className="muted text-sm">{research.analysts.industry}</p>}
+      </div>
+    </div>
+    <div className="stock-columns">
+      <div className="stock-main">
+        <section className="market-chart" id="price">
+          <div className="quote-number"><strong>{format(price)}</strong>
+            {change != null && <span className={change < 0 ? 'loss' : change > 0 ? 'gain' : 'muted'}>
+              {change < 0 ? <ArrowDownRight size={17} /> : change > 0 ? <ArrowUpRight size={17} /> : null}
+              {signedPercent(change)} <small>vs prior close</small>
+            </span>}
+          </div>
+          <p className="muted mb-4 text-xs">{stock.latest_quote != null ? `Reported ${stamp(stock.quote_time)}` : `Last daily close ${stock.daily.at(-1)?.date ?? ''}`} · <a className="data-link" href={stock.source.url} target="_blank" rel="noreferrer">Yahoo Finance</a>{stock.source.stale ? ' · Cached after refresh failure' : ''}</p>
+          <StockPriceChart daily={stock.daily} />
+        </section>
+        <nav className="section-nav research-nav" aria-label="Stock research sections">
+          <a href="#price">Price</a><a href="#peers">Peers</a><a href="#financials">Financials</a><a href="#analysts">Analysts</a><a href="#headlines">News</a><a href="#purchase">My purchase</a>
+        </nav>
+        {researchError && <p role="alert" className="notice error">{researchError}</p>}
+        {!research && !researchError && <p role="status" className="market-loading">Loading peers, earnings, analyst ratings, and news…</p>}
+        {research && <>
+          {research.warnings.map(warning => <p key={warning} className="notice">{warning}</p>)}
+          <PeerComparison peers={research.peer_comparison} />
+          <Earnings quarters={research.quarters} symbol={symbol} issuerUrl={stock.issuer_reports_url} />
+          <AnalystResearch analysts={research.analysts} brokerNews={research.broker_news} publishedCalls={research.published_calls ?? []} />
+          <StockNews news={research.news} />
+        </>}
+      </div>
+      <aside className="stock-rail" aria-label="Stock statistics and purchase">
+        <Facts stock={stock} research={research} />
+        <Purchase symbol={symbol} />
+      </aside>
+    </div>
+  </div>;
+}
+
+function SearchResults({ query }) {
+  const [result, setResult] = useState(null);
+  useEffect(() => {
+    const request = new AbortController();
+    searchStocks(query, request.signal)
+      .then(items => { if (!request.signal.aborted) setResult({ items }); })
+      .catch(error => { if (!request.signal.aborted) setResult({ error: message(error) }); });
+    return () => request.abort();
+  }, [query]);
+
+  return <section className="research-section">
+    <header><h1 className="text-2xl font-bold">Results for “{query}”</h1></header>
+    {!result && <p role="status" className="market-loading">Searching NSE and BSE…</p>}
+    {result?.error && <p role="alert" className="notice error">{result.error}</p>}
+    {result?.items && (result.items.length ? <div className="market-list">
+      {result.items.map(stock => <Link key={stock.symbol} to={`?symbol=${encodeURIComponent(stock.symbol)}`}>
+        <span><strong>{stock.name || stock.symbol}</strong><small>{stock.symbol} · {stock.exchange}{stock.scrip_code ? ' ' + stock.scrip_code : ''}</small></span><ArrowUpRight size={16} />
+      </Link>)}
+    </div> : <p className="muted">No matching shares. Try a company name, symbol, BSE code, or ISIN.</p>)}
+  </section>;
+}
+
+export default function StockDesk() {
+  const [params, setParams] = useSearchParams();
+  const query = params.get('q')?.trim();
+  const symbol = params.get('symbol')?.toUpperCase() || 'TATACAP.NS';
+  return <div className="page stock-page">
+    <div className="stock-toolbar">
+      <p className="eyebrow">STOCK DESK</p>
+      <form className="market-search" onSubmit={event => {
+        event.preventDefault();
+        const term = new FormData(event.currentTarget).get('query').trim();
+        if (term.length >= 2) setParams({ q: term });
+      }}>
+        <Search size={16} aria-hidden="true" /><input key={query ?? symbol} type="search" name="query" aria-label="Find a company, ticker, BSE code, or ISIN" placeholder="Company, ticker, BSE code or ISIN" defaultValue={query ?? ''} minLength="2" maxLength="80" required />
+        <button type="submit">Find</button>
       </form>
-      {matches.length > 0 && <ul className="grid gap-2 sm:grid-cols-2">
-        {matches.map(stock => <li key={stock.symbol}><button type="button" aria-pressed={selected?.symbol === stock.symbol} disabled={busy} className="stock-choice" onClick={() => { setSelected(stock); setResult(null); setError(''); }}>
-          <strong>{stock.name || stock.symbol}</strong><span>{stock.symbol} · {stock.exchange}{stock.scrip_code && ` ${stock.scrip_code}`}</span>
-        </button></li>)}
-      </ul>}
-    </section>
-    {selected && <form onSubmit={submit} className="panel grid gap-4 sm:grid-cols-2">
-      <h2 className="section-heading sm:col-span-2">Recorded purchase of {selected.name || selected.symbol}</h2>
-      <label className="grid gap-1 text-sm">Cost per share (₹)<input className={inputStyle} name="price" type="number" min="0.01" max="10000000" step="0.01" required /></label>
-      <PurchaseDate />
-      <label className="grid gap-1 text-sm">Number of shares<input className={inputStyle} name="quantity" type="number" min="1" max="1000000" defaultValue="1" required /></label>
-      <button className={buttonStyle + ' self-end justify-self-start'} disabled={busy}>{busy ? 'Loading public data…' : 'Analyze my purchase'}</button>
-    </form>}
-    {error && <p role="alert" className="notice error">{error}</p>}
-    {result && <StockResult data={result} />}
+    </div>
+    {query ? <SearchResults key={query} query={query} /> : <StockWorkspace key={symbol} symbol={symbol} />}
   </div>;
 }
