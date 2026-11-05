@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { previewRebalance, runBacktest } from '../api';
+import {
+  explainSavedRun, getDataset, getSavedRun, listSavedRuns, publishDataset, replaySavedRun,
+} from '../api';
 
 const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 const inputStyle = 'rounded border border-white/20 bg-black/50 px-3 py-2 text-white';
@@ -77,10 +80,11 @@ function BacktestResult({ response }) {
     <p>Ending holdings: {Object.entries(result.positions).map(([symbol, shares]) => `${symbol} ${shares}`).join(', ')}</p>
     <TradeLog trades={result.trades} />
     <button type="button" className="justify-self-start underline" onClick={downloadResult}>Download result JSON</button>
+    {response.run_id && <RunExplanation runId={response.run_id} />}
   </div>;
 }
 
-function Backtester() {
+function Backtester({ datasetName, onRunSaved }) {
   const [strategy, setStrategy] = useState('buy_and_hold');
   const [singleTarget, setSingleTarget] = useState('DEMO-EQUITY 100');
   const [basketTargets, setBasketTargets] = useState('DEMO-EQUITY 60, DEMO-BOND 40');
@@ -110,7 +114,10 @@ function Backtester() {
         strategy, target_bps: targets, fee_bps: form.get('fee'), slippage_bps: form.get('slippage'),
         lookback: form.get('lookback') ?? 20, drift_bps: form.get('drift') ?? 500,
         csv_text: file.name ? await file.text() : null,
+        dataset_name: form.has('published') ? datasetName : null,
+        save_run: true,
       }));
+      onRunSaved();
     } catch (failure) {
       setError(failure.name === 'AxiosError' ? errorMessage(failure) : failure.message);
     } finally {
@@ -128,6 +135,7 @@ function Backtester() {
       <Field label="End date (optional)"><input className={inputStyle} type="date" name="end" /></Field>
       <Field label="Target weights (symbol and %)"><input className={inputStyle} name="targets" value={strategy === 'moving_average' ? singleTarget : basketTargets} onChange={event => (strategy === 'moving_average' ? setSingleTarget : setBasketTargets)(event.target.value)} required /></Field>
       <Field label="Price CSV (optional)"><input className={inputStyle} type="file" name="prices" accept=".csv,text/csv" /></Field>
+      {datasetName && <label className="flex items-center gap-2 sm:col-span-2"><input name="published" type="checkbox" /> Use published dataset {datasetName} (leave the CSV upload empty)</label>}
       <Field label="Fee (basis points per trade)"><input className={inputStyle} name="fee" type="number" min="0" max="1000" defaultValue="10" required /></Field>
       <Field label="Slippage (basis points per trade)"><input className={inputStyle} name="slippage" type="number" min="0" max="1000" defaultValue="5" required /></Field>
       {strategy === 'drift' && <Field label="Drift threshold (basis points)"><input className={inputStyle} name="drift" type="number" min="1" max="10000" defaultValue="500" required /></Field>}
@@ -188,11 +196,141 @@ function Rebalancer() {
   </section>;
 }
 
+function DatasetPanel({ onPublished }) {
+  const [status, setStatus] = useState(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const name = form.get('name');
+    setBusy(true);
+    setError('');
+    try {
+      const file = form.get('csv');
+      let latest;
+      if (file.name) {
+        if (file.size > 1_000_000) throw new Error('Choose a CSV under 1 MB.');
+        latest = await publishDataset(name, { csv_text: await file.text(), revision: Number(form.get('revision')) });
+      } else {
+        latest = await getDataset(name);
+      }
+      setStatus({ ...latest, name });
+      onPublished(name);
+    } catch (failure) {
+      setError(failure.name === 'AxiosError' ? errorMessage(failure) : failure.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <section className="grid gap-4 rounded-xl border border-white/15 p-5">
+    <h2 className="text-xl font-semibold">Market datasets</h2>
+    <p className="text-sm text-white/70">Publish a complete CSV or reopen a dataset by name. A failed import preserves the previous published version. Each saved backtest keeps its original input.</p>
+    <form onSubmit={submit} className="grid gap-3 sm:grid-cols-2">
+      <Field label="Dataset name"><input className={inputStyle} name="name" pattern="[a-z][a-z0-9-]{0,47}" defaultValue="my-prices" required /></Field>
+      <Field label="Revision for same-date corrections"><input className={inputStyle} type="number" name="revision" min="1" max="1000000" defaultValue="1" required /></Field>
+      <Field label="Complete CSV (leave empty to reopen)"><input className={inputStyle} name="csv" type="file" accept=".csv,text/csv" /></Field>
+      <button className={buttonStyle + ' self-end justify-self-start'} disabled={busy}>{busy ? 'Checking…' : 'Publish or reopen'}</button>
+    </form>
+    {error && <p role="alert" className="text-red-300">{error}</p>}
+    {status && <p>{status.name} available through {status.as_of} · {status.sessions} sessions · {status.symbols.join(', ')}{status.duplicate ? ' · Already published' : ''}</p>}
+  </section>;
+}
+
+function RunExplanation({ runId }) {
+  const [response, setResponse] = useState(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event) {
+    event.preventDefault();
+    const question = new FormData(event.currentTarget).get('question');
+    setBusy(true);
+    setError('');
+    setResponse(null);
+    try {
+      setResponse(await explainSavedRun(runId, question));
+    } catch (failure) {
+      setError(errorMessage(failure));
+    } finally {
+      setBusy(false);
+    }
+  }
+  return <div className="grid gap-3 border-t border-white/15 pt-4">
+    <h3 className="font-semibold">Explain this run</h3>
+    <form onSubmit={submit} className="flex flex-wrap gap-2">
+      <input aria-label="Question about this run" className={inputStyle + ' min-w-0 flex-1'} name="question" minLength="3" maxLength="1000" defaultValue="Why did this run leave cash uninvested?" required />
+      <button className={buttonStyle} disabled={busy}>{busy ? 'Finding evidence…' : 'Ask'}</button>
+    </form>
+    {error && <p role="alert" className="text-red-300">{error}</p>}
+    {response && <div className="grid gap-3">
+      {response.answer ? <p className="whitespace-pre-wrap">{response.answer}</p> : <p className="text-amber-300">{response.reason}</p>}
+      <p className="text-sm text-white/60">{response.retrieval_method} retrieval · {response.mode === 'generated' ? 'Generated locally; verify against the sources' : 'Retrieved evidence'}</p>
+      {response.sources.map(source => <details key={source.id} className="rounded border border-white/10 p-3">
+        <summary className="cursor-pointer">[{source.id}] {source.title}</summary>
+        <p className="mt-2 whitespace-pre-wrap break-words text-sm text-white/80">{source.text}</p>
+      </details>)}
+    </div>}
+  </div>;
+}
+
+function SavedRuns({ refreshKey }) {
+  const [page, setPage] = useState({ items: [], next_cursor: null });
+  const [response, setResponse] = useState(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [loadedKey, setLoadedKey] = useState(null);
+
+  async function load(cursor = null) {
+    setBusy(true);
+    setError('');
+    try {
+      setPage(await listSavedRuns(cursor));
+      setLoadedKey(refreshKey);
+    } catch (failure) {
+      setError(errorMessage(failure));
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function view(id, replay = false) {
+    setBusy(true);
+    setError('');
+    try {
+      const run = await (replay ? replaySavedRun(id) : getSavedRun(id));
+      setResponse({ ...run, run_id: id });
+    } catch (failure) {
+      setError(errorMessage(failure));
+    } finally {
+      setBusy(false);
+    }
+  }
+  return <section className="grid gap-4 rounded-xl border border-white/15 p-5">
+    <h2 className="text-xl font-semibold">Saved runs</h2>
+    <p className="text-sm text-white/70">Keep this browser's workspace cookie to reopen saved runs. Access expires after 30 days.</p>
+    <button className={buttonStyle + ' justify-self-start'} onClick={() => load()} disabled={busy}>Refresh history{loadedKey !== refreshKey ? ' · New results available' : ''}</button>
+    {error && <p role="alert" className="text-red-300">{error}</p>}
+    {page.items.map(run => <div key={run.id} className="flex flex-wrap items-center gap-3 border-t border-white/10 pt-3">
+      <span>{strategies[run.strategy]} · {new Date(run.created_at / 1e6).toLocaleString()}</span>
+      <button className="underline" onClick={() => view(run.id)} disabled={busy}>Open</button>
+      <button className="underline" onClick={() => view(run.id, true)} disabled={busy}>Replay original inputs</button>
+    </div>)}
+    {page.next_cursor !== null && <button className="justify-self-start underline" onClick={() => load(page.next_cursor)} disabled={busy}>Next page</button>}
+    {response && <BacktestResult key={response.run_id} response={response} />}
+  </section>;
+}
+
 export default function PortfolioLab() {
+  const [datasetName, setDatasetName] = useState('');
+  const [refreshKey, setRefreshKey] = useState(0);
   return <div className="overflow-y-auto text-white">
     <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8">
       <header><h1 className="text-3xl font-bold">Portfolio Lab</h1><p className="mt-2 text-white/70">Test a historical strategy and preview how to bring a portfolio back to its target weights.</p></header>
-      <Backtester />
+      <DatasetPanel onPublished={setDatasetName} />
+      <Backtester datasetName={datasetName} onRunSaved={() => setRefreshKey(value => value + 1)} />
+      <SavedRuns refreshKey={refreshKey} />
       <Rebalancer />
     </div>
   </div>;

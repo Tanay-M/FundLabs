@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from typing import List, Optional
 from fund_manager import FundManager
@@ -9,6 +9,9 @@ import os
 import google.generativeai as genai
 from dotenv import load_dotenv
 from backtest_api import router as portfolio_router
+from api_observability import install_observability
+from portfolio_services import get_services
+import logging
 
 # Load the environment variables
 load_dotenv()
@@ -18,11 +21,14 @@ genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 # Initialize FastAPI app
 app = FastAPI(title="Mutual Fund Analysis API")
 app.include_router(portfolio_router)
+install_observability(app)
+logging.basicConfig(level=logging.INFO, format='%(message)s')
+logging.getLogger('azure').setLevel(logging.WARNING)
 
 # Setup CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allows all origins
+    allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(","),
     allow_credentials=True,
     allow_methods=["*"],  # Allows all methods
     allow_headers=["*"],  # Allows all headers
@@ -31,6 +37,12 @@ app.add_middleware(
 # Initialize FundManager
 # We instantiate it once so the DB connection/checks happen on startup
 fm = FundManager()
+
+
+@app.get("/health")
+def health(services=Depends(get_services)):
+    services.objects.read("health")
+    return {"status": "ok", "snapshot_storage": type(services.objects).__name__}
 
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
 

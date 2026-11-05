@@ -57,7 +57,40 @@ export const analyzeFund = async (messages = []) => {
     }
 };
 
-export const runBacktest = async (request) => (await api.post('/api/backtests', request)).data;
+const portfolioApi = axios.create({
+    baseURL: API_BASE_URL,
+    withCredentials: true,
+    headers: { 'X-Portfolio-Request': '1' },
+});
+let workspaceReady;
+
+export const openWorkspace = () => {
+    workspaceReady ??= portfolioApi.post('/api/workspace').catch(error => {
+        workspaceReady = undefined;
+        throw error;
+    });
+    return workspaceReady;
+};
+
+export const runBacktest = async (request) => {
+    if (request.save_run || request.dataset_name) await openWorkspace();
+    return (await portfolioApi.post('/api/backtests', request)).data;
+};
 export const previewRebalance = async (request) => (await api.post('/api/rebalance', request)).data;
+export const publishDataset = async (name, request) => {
+    await openWorkspace();
+    return (await portfolioApi.post(`/api/datasets/${encodeURIComponent(name)}`, request)).data;
+};
+export const getDataset = async (name) => {
+    await openWorkspace();
+    return (await portfolioApi.get(`/api/datasets/${encodeURIComponent(name)}`)).data;
+};
+export const listSavedRuns = async (cursor = null) => {
+    await openWorkspace();
+    return (await portfolioApi.get('/api/runs', { params: { cursor } })).data;
+};
+export const getSavedRun = async (id) => (await portfolioApi.get(`/api/runs/${id}`)).data;
+export const replaySavedRun = async (id) => (await portfolioApi.post(`/api/runs/${id}/replay`)).data;
+export const explainSavedRun = async (id, question) => (await portfolioApi.post(`/api/runs/${id}/explanation`, { question })).data;
 
 export default api;

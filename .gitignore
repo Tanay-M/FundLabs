@@ -2,6 +2,10 @@
 __pycache__/
 *.py[cod]
 venv/
+.venv/
+.local/
+.tools/
+.next/
 .env
 funds.db
 

@@ -38,14 +38,23 @@ date,symbol,open,close,split_ratio,dividend
 
 Enter `EXAMPLE 100` for the target and choose a start date covered by the file. Use raw prices in INR and add applicable corporate actions. The model credits dividends per pre-split share on the supplied event date, applies the split before the open, and rejects fractional shares created by a corporate action. The moving-average window starts over after a split. Multi-asset backtests require aligned sessions. The file defines the calendar, so keep it complete and verify the data-through date before interpreting results. The simulation uses whole shares, explicit fees and slippage, and daily close valuations. It omits taxes and intraday execution.
 
-The downloadable result includes run settings, the engine version, the SHA-256 of the exact CSV text, and the trade log. Keep the original CSV to replay the run. Uploads and holdings are processed for the request and are not saved by the portfolio API. Run the app locally when using personal data.
+The downloadable result includes run settings, the engine version, the SHA-256 of the exact CSV text, and the trade log. Portfolio Lab saves the original input and output in its browser workspace. Saved runs can be reopened and replayed after a data refresh or API restart. Keep the app on loopback for personal use.
+
+## Market snapshots and the local RAG explainer
+
+Use **Market datasets** to publish or reopen a complete CSV by name, then select the dataset in the backtest form. Invalid imports preserve the previous valid snapshot. Each run pins one immutable dataset version, even during a refresh. Duplicate imports reuse the content hash, and conditional updates prevent older publications from overwriting newer ones.
+
+Open a result and use **Explain this run** to retrieve calculation rules, run values, and trade records. Optional local embeddings and Microsoft Foundry Local add generated explanations with evidence citations. The app shows retrieved evidence if generation is unavailable or its citations are invalid.
+
+See [local storage, model setup, and verification](docs/LOCAL_SETUP.md) for Azurite, local model downloads, ownership checks, and performance measurements. All downloads and generated data belong outside OneDrive.
 
 ## Interview notes
 
 - **Data structures and algorithms.** Binary search locates the first eligible date in a sorted list. Dictionaries look up bars and holdings. A deque and running sum update the moving average in constant time per session. After parsing and sorting, the daily simulation visits each selected asset per session, plus allocation work on trade days.
 - **API and modular design.** React submits validated inputs to FastAPI. The engine runs without HTTP or network access. The preview and simulator share one allocation function so fees and rounding follow the same rules.
 - **Reliability and testing.** Close-based signals only affect later fills. Compare a hand-calculated scenario with the API result and change a later close to check that it cannot affect an earlier fill. An input hash and engine version make the result traceable to a specific dataset and ruleset.
-- **Capacity and trade-offs.** Keep bounded daily runs synchronous and keep market data outside the request's network path. If demand grows, measure latency before introducing caching or background processing. Azure deployment and local Foundry explanations are follow-up work.
+- **Storage and concurrency.** Publish immutable snapshot objects, update the latest pointer conditionally, and pin each run to one input version. Tests cover conflicting imports and a refresh while a run is in progress.
+- **Capacity and trade-offs.** Bounded daily runs are synchronous. Measure latency before introducing caching or workers. Azurite verifies the Blob integration locally. The API, workspace index, and local model currently run on one machine. Hosted Azure deployment is separate work.
 
 **Resume wording:** Built a React/FastAPI portfolio backtester and rebalancer with next-session trade simulation, transaction costs, and reproducible runs from content-hashed market data.
 
